@@ -701,7 +701,31 @@
         const res = await response.json();
         btn.disabled = false; btn.innerText = 'STAMP & บันทึกผลการเรียนลง Plab-port';
         document.getElementById('save-msg').innerText = res.message;
-        if (res.ok) { studentProgress[lid] = "Completed (" + log + ")"; updateStudentUI(); document.getElementById('banner-unit-status').innerText = getUnitStatusBadge(currentUnit).text; }
+
+        if (res.ok) {
+          // 1. ปิดระบบกันสลับแท็บทันทีที่ส่งสำเร็จ จะได้ไม่ขึ้นแจ้งเตือนอีก
+          isQuizActive = false;
+          const c = document.getElementById('cheat-counter-badge');
+          if (c) {
+            c.innerText = `✅ ส่งคำตอบเรียบร้อยแล้ว`;
+            c.className = "text-xs font-semibold px-3 py-1 rounded-full bg-sky-100 text-sky-700 border border-sky-200";
+          }
+
+          // 2. อัปเดตสถานะความคืบหน้า
+          studentProgress[lid] = "Completed (" + log + ")";
+          updateStudentUI();
+          document.getElementById('banner-unit-status').innerText = getUnitStatusBadge(currentUnit).text;
+
+          // 3. แสดงปุ่มไปบทถัดไป & ปุ่มกลับหน้าเลือก Module
+          const curIdx = UNIT_META.findIndex(u => u.key === currentUnit);
+          const nextUnit = (curIdx >= 0 && curIdx < UNIT_META.length - 1) ? UNIT_META[curIdx + 1] : null;
+          let navHtml = `<div class="pt-3 flex flex-wrap justify-center gap-2">`;
+          if (nextUnit) {
+            navHtml += `<button onclick="openModule('${nextUnit.mod}'); switchUnit('${nextUnit.key}');" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold shadow transition">ไปบทถัดไป: ${nextUnit.label} →</button>`;
+          }
+          navHtml += `<button onclick="showView('modules')" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold transition">🏠 กลับหน้าเลือก Module</button></div>`;
+          document.getElementById('save-msg').innerHTML += navHtml;
+        }
       } catch (err) {
         btn.disabled = false; btn.innerText = 'STAMP & บันทึกผลการเรียนลง Plab-port';
         document.getElementById('save-msg').innerText = 'บันทึกไม่สำเร็จ: ' + err.message;
