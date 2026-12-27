@@ -3,6 +3,8 @@
 <head>
   <base target="_top">
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Plab-port M.4 Core (อ31102)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
@@ -34,7 +36,7 @@
       </div>
       <div class="space-y-3 text-left">
         <label class="block text-xs font-semibold text-slate-600 ml-1">รหัสประจำตัวนักเรียน</label>
-        <input id="sid-input" type="text" placeholder="เช่น 5696" value="<?= initialSid ?>" onkeydown="if(event.key==='Enter') loginStudent()" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500 text-base font-medium text-center tracking-wider">
+        <input id="sid-input" type="text" placeholder="เช่น 5696" value="" onkeydown="if(event.key==='Enter') loginStudent()" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500 text-base font-medium text-center tracking-wider">
         <button id="login-btn" onclick="loginStudent()" class="w-full py-3.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-bold shadow-lg shadow-sky-200 transition">🛂 สแกน Passport & เข้าสู่ระบบ</button>
         <div id="login-error" class="hidden text-xs text-rose-600 text-center font-medium pt-1"></div>
       </div>
@@ -208,7 +210,11 @@
   </section>
 
   <script>
-    const INITIAL_UNIT = "<?= initialUnit ?>";
+    const API_URL = "https://script.google.com/macros/s/AKfycbxG142oTSLNv_61PZQZARUrMTFt4VqkVgm_ZmizDmGqAkDoYBXmrlYovlYxjZvtL6fo/exec";
+    const URL_PARAMS = new URLSearchParams(window.location.search);
+    const INITIAL_UNIT = URL_PARAMS.get('unit') || "3.1";
+    const INITIAL_SID = URL_PARAMS.get('sid') || "";
+
     const UNIT_META = [
       { key: "3.1", icon: "🌍", label: "3.1 Trivia time", mod: "3" },
       { key: "3.2", icon: "🛸", label: "3.2 Are we alone?", mod: "3" },
@@ -289,38 +295,25 @@
       "EX2": { id: "M4-EX2", badge: "Extended Reading 2 • Disaster Memorial", title: "Tsunami Memorial", desc: "รำลึก 10 ปีเหตุการณ์สึนามิในมหาสมุทรอินเดียและการช่วยเหลือฟื้นฟู", banner: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80", bookPageNotice: "📖 อ่านบทความเรื่อง 'Tsunami-Memorial' ได้ที่หนังสือเรียน หน้า 105", readingTitle: "Tsunami Memorial (สรุปย่อ)", readingEn: "On 26 December 2014, thousands of people observed the 10th anniversary of the Indian Ocean tsunami, which killed more than 220,000 people. People worldwide donated over $14 billion for short-term and long-term recovery. Claudia Geist, a German survivor, returned to Khao Lak, Thailand to mark the occasion and remember those lost.", readingTh: "เมื่อวันที่ 26 ธันวาคม 2014 ผู้คนทั่วโลกร่วมรำลึกครบรอบ 10 ปีเหตุการณ์สึนามิในมหาสมุทรอินเดีย ซึ่งคร่าชีวิตผู้คนกว่า 220,000 คน ทั่วโลกบริจาคเงินกว่า 14 พันล้านดอลลาร์เพื่อฟื้นฟูทั้งระยะสั้นและระยะยาว คลอเดีย ไกสต์ ผู้รอดชีวิตชาวเยอรมัน ได้กลับมาที่เขาหลัก ประเทศไทย เพื่อร่วมพิธีรำลึก", vocab: [ { icon: "🕊️", word: "anniversary", th: "วันครบรอบ", ex: "They observed the 10th anniversary of the tsunami." }, { icon: "🤝", word: "survivor", th: "ผู้รอดชีวิต", ex: "Claudia Geist was a German tsunami survivor." }, { icon: "💰", word: "donate", th: "บริจาค", ex: "People donated more than $14 billion." }, { icon: "🏗️", word: "recovery", th: "การฟื้นฟู", ex: "Long-term recovery included rebuilding homes." } ], tip: "<b>Reading Tip:</b> เหตุการณ์สึนามิเกิดเมื่อ <b>26 ธันวาคม 2004</b> (ครบรอบ 10 ปีเมื่อ 26 ธ.ค. 2014)", speakTitle: "ฝึกออกเสียงคำศัพท์จากบทอ่าน", speaking: [ { label: "Event", text: "the tenth anniversary of the tsunami", note: "เน้นเสียงที่ anniversary" }, { label: "Help", text: "short-term and long-term recovery", note: "เน้นคำว่า recovery" }, { label: "Message", text: "a call to remember and never forget", note: "เน้นคำว่า remember" } ], questions: [ { q: "1. (หน้า 105) What did people observe on 26 December 2014?", opts: ["the 5th anniversary", "the 10th anniversary of the tsunami", "the day it happened"], ans: 1 }, { q: "2. (หน้า 105) Where did Claudia Geist return to for the occasion?", opts: ["Khao Lak, Thailand", "Phuket only", "Indonesia"], ans: 0 }, { q: "3. (หน้า 105) More than how much money was donated worldwide?", opts: ["$14 million", "$14 billion", "$220,000"], ans: 1 } ] }
     };
 
-    // ==================== localStorage: จำสถานะ อ่าน & ฟัง ไม่ให้หายเวลากด F5 ====================
+    // ==================== localStorage: จำสถานะ อ่าน & ฟัง ====================
     function saveLocalSubProgress() {
       if (!currentStudent) return;
       const key = `plabport_sub_${currentStudent.id}`;
       const audioObj = {};
       Object.keys(unitAudioProgress).forEach(u => {
-        audioObj[u] = {
-          reading: Boolean(unitAudioProgress[u].reading),
-          vocab: Array.from(unitAudioProgress[u].vocab || [])
-        };
+        audioObj[u] = { reading: Boolean(unitAudioProgress[u].reading), vocab: Array.from(unitAudioProgress[u].vocab || []) };
       });
-      try {
-        localStorage.setItem(key, JSON.stringify({ audio: audioObj, visited: unitTabVisited }));
-      } catch (e) {}
+      try { localStorage.setItem(key, JSON.stringify({ audio: audioObj, visited: unitTabVisited })); } catch (e) {}
     }
 
     function loadLocalSubProgress() {
       if (!currentStudent) return;
-      unitAudioProgress = {};
-      unitTabVisited = {};
+      unitAudioProgress = {}; unitTabVisited = {};
       const raw = localStorage.getItem(`plabport_sub_${currentStudent.id}`);
       if (!raw) return;
       try {
         const data = JSON.parse(raw);
-        if (data.audio) {
-          Object.keys(data.audio).forEach(u => {
-            unitAudioProgress[u] = {
-              reading: Boolean(data.audio[u].reading),
-              vocab: new Set(data.audio[u].vocab || [])
-            };
-          });
-        }
+        if (data.audio) { Object.keys(data.audio).forEach(u => { unitAudioProgress[u] = { reading: Boolean(data.audio[u].reading), vocab: new Set(data.audio[u].vocab || []) }; }); }
         if (data.visited) unitTabVisited = data.visited;
       } catch (e) {}
     }
@@ -329,16 +322,14 @@
     function isVocabReadDone(u) { const s = getAudioState(u); return s.reading && s.vocab.size >= lessons[u].vocab.length; }
     function playReadingAudio() {
       speakText(lessons[currentUnit].readingEn, 0.85);
-      getAudioState(currentUnit).reading = true;
-      saveLocalSubProgress();
+      getAudioState(currentUnit).reading = true; saveLocalSubProgress();
       const btn = document.getElementById('reading-play-btn');
       if (btn) { btn.className = "px-3 py-1 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold transition"; btn.innerText = "✅ ฟังแล้ว (ฟังซ้ำ)"; }
       updateVocabHintBanner(); updateUnitSubProgress();
     }
     function playVocabCard(idx) {
       speakText(lessons[currentUnit].vocab[idx].word);
-      getAudioState(currentUnit).vocab.add(idx);
-      saveLocalSubProgress();
+      getAudioState(currentUnit).vocab.add(idx); saveLocalSubProgress();
       const c = document.getElementById(`vcard-${currentUnit}-${idx}`), p = document.getElementById(`vpill-${currentUnit}-${idx}`);
       if (c) c.className = "vocab-card cursor-pointer p-3.5 rounded-2xl border-2 border-emerald-400 bg-emerald-50/70 flex items-start gap-3";
       if (p) { p.className = "text-[11px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full border border-emerald-300"; p.innerText = "✅ ฟังแล้ว"; }
@@ -362,18 +353,29 @@
     }
     function logoutStudent() { currentStudent = null; studentProgress = {}; unitTabVisited = {}; unitAudioProgress = {}; document.getElementById('sid-input').value = ''; document.getElementById('login-error').classList.add('hidden'); showView('login'); }
 
-    function loginStudent() {
+    // ==================== API: เชื่อมต่อกับ Google Apps Script ด้วย fetch() ====================
+    async function loginStudent() {
       const sid = document.getElementById('sid-input').value.trim(), errEl = document.getElementById('login-error'), btn = document.getElementById('login-btn');
       if (!sid) { errEl.innerText = 'กรุณากรอกรหัสประจำตัวนักเรียนก่อนค่ะ'; errEl.classList.remove('hidden'); return; }
       errEl.classList.add('hidden'); btn.disabled = true; btn.innerText = 'กำลังตรวจสอบ Passport...';
       const resetBtn = () => { btn.disabled = false; btn.innerText = '🛂 สแกน Passport & เข้าสู่ระบบ'; };
-      google.script.run.withFailureHandler(err => { resetBtn(); errEl.innerText = 'เกิดข้อผิดพลาด: ' + err.message; errEl.classList.remove('hidden'); }).withSuccessHandler(res => {
-        if (!res) { resetBtn(); errEl.innerText = 'ไม่พบรหัสนักเรียนนี้ในรายชื่อปกติของเทอม 2/2569 ค่ะ'; errEl.classList.remove('hidden'); return; }
-        if (res.blocked) { resetBtn(); errEl.innerText = `🔒 รายวิชานี้เปิดให้เฉพาะนักเรียนชั้น ม.4 เท่านั้นค่ะ (รหัสของคุณอยู่ห้อง ${res.className})`; errEl.classList.remove('hidden'); return; }
-        currentStudent = res;
+      try {
+        const res = await fetch(`${API_URL}?action=login&sid=${encodeURIComponent(sid)}`);
+        const data = await res.json();
+        const student = data.student;
+        if (!student) { resetBtn(); errEl.innerText = 'ไม่พบรหัสนักเรียนนี้ในรายชื่อปกติของเทอม 2/2569 ค่ะ'; errEl.classList.remove('hidden'); return; }
+        if (student.blocked) { resetBtn(); errEl.innerText = `🔒 รายวิชานี้เปิดให้เฉพาะนักเรียนชั้น ม.4 เท่านั้นค่ะ (รหัสของคุณอยู่ห้อง ${student.className})`; errEl.classList.remove('hidden'); return; }
+        currentStudent = student;
         loadLocalSubProgress();
-        google.script.run.withFailureHandler(() => { studentProgress = {}; resetBtn(); updateStudentUI(); showView('modules'); }).withSuccessHandler(p => { studentProgress = p || {}; resetBtn(); updateStudentUI(); showView('modules'); }).getStudentProgress(res.id);
-      }).getStudentInfo(sid);
+        try {
+          const pRes = await fetch(`${API_URL}?action=progress&sid=${encodeURIComponent(student.id)}`);
+          const pData = await pRes.json();
+          studentProgress = pData.progress || {};
+        } catch (e) { studentProgress = {}; }
+        resetBtn(); updateStudentUI(); showView('modules');
+      } catch (err) {
+        resetBtn(); errEl.innerText = 'เกิดข้อผิดพลาดในการเชื่อมต่อ: ' + err.message; errEl.classList.remove('hidden');
+      }
     }
 
     function isUnitCompleted(u) { return Boolean(studentProgress[lessons[u].id]); }
@@ -442,9 +444,7 @@
       const box = document.getElementById('sub-content-listen');
       if (listenIndex >= listenPool.length) {
         if (!unitTabVisited[currentUnit]) unitTabVisited[currentUnit] = { listen: false };
-        unitTabVisited[currentUnit].listen = true;
-        saveLocalSubProgress();
-        updateUnitSubProgress();
+        unitTabVisited[currentUnit].listen = true; saveLocalSubProgress(); updateUnitSubProgress();
         box.innerHTML = `<div class="text-center py-6 space-y-4"><div class="text-5xl">🎧🏆</div><h3 class="text-xl font-bold text-sky-900">จบด่านฟังคำศัพท์แล้ว!</h3><p class="text-sm text-slate-600">ได้คะแนน <b class="text-emerald-600 text-lg">${listenScore} / ${listenPool.length}</b></p><p class="text-xs font-semibold text-emerald-700">✅ ปลดล็อกจุด 🎧 ฟัง เรียบร้อยแล้ว</p><div class="flex flex-wrap justify-center gap-2 pt-2"><button onclick="startListenGame()" class="px-5 py-2.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-800 text-sm font-semibold transition">🔄 เล่นอีกรอบ</button><button onclick="switchSubTab('speak')" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold shadow transition">ไปฝึกพูด →</button></div></div>`;
         return;
       }
@@ -472,11 +472,20 @@
       if (bar) bar.style.width = pct + '%'; if (lbl) lbl.innerText = `ผ่านเกณฑ์ (≥80%) แล้ว ${passed} / ${total} ข้อ (${pct}%)`;
       if (badge) badge.classList.toggle('hidden', passed < Math.ceil(total * 0.8));
     }
-    function submitSpeakProgress() {
+    async function submitSpeakProgress() {
       if (!currentStudent) return;
       const items = lessons[currentUnit].speaking || []; let passed = 0; items.forEach((_, i) => { if ((speakStatus[currentUnit + '_' + i] || 0) >= 80) passed++; });
       const scoreStr = `Speak ${passed}/${items.length}`, lid = lessons[currentUnit].id + '-SPEAK';
-      google.script.run.withSuccessHandler(res => { if (!res.ok) { alert(res.message); return; } studentProgress[lid] = "Completed (" + scoreStr + ")"; updateStudentUI(); alert(res.message); }).saveProgress(currentStudent.id, currentStudent.name, currentStudent.className, lid, scoreStr);
+      try {
+        const response = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'saveProgress', studentId: currentStudent.id, studentName: currentStudent.name, className: currentStudent.className, lessonId: lid, scoreText: scoreStr })
+        });
+        const res = await response.json();
+        if (!res.ok) { alert(res.message); return; }
+        studentProgress[lid] = "Completed (" + scoreStr + ")"; updateStudentUI(); alert(res.message);
+      } catch (err) { alert('บันทึกไม่สำเร็จ: ' + err.message); }
     }
     function renderSpeakTab() {
       const l = lessons[currentUnit], items = l.speaking || [];
@@ -500,7 +509,7 @@
         else { badge.className = "text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-700"; badge.innerText = `ล่าสุด ${speakStatus[k]}%`; resEl.innerHTML = `คุณพูดว่า: <b>"${sp}"</b> — ความตรง <b class="text-amber-600">${pct}%</b> (ต้อง ≥ 80% ลองกดฟังแล้วพูดอีกรอบนะคะ)`; }
         updateSpeakProgressBar();
       };
-      r.onerror = () => { resEl.innerHTML = `<span class="text-rose-600">ไม่ได้ยินเสียงหรือไมค์ถูกปิดอยู่ ลองอนุญาตสิทธิ์ไมโครโฟนแล้วกดใหม่ค่ะ</span>`; };
+      r.onerror = (e) => { resEl.innerHTML = `<span class="text-rose-600">Error: ${e.error} (ลองกดอนุญาตสิทธิ์ไมโครโฟนบนเบราว์เซอร์แล้วกดใหม่ค่ะ)</span>`; };
       r.onend = () => { btn.classList.remove('pulse-mic'); btn.innerText = '🎤 พูดตาม (ตรวจเสียง)'; }; r.start();
     }
     async function startSelfRecord() {
@@ -536,21 +545,35 @@
       else { cs.className = "text-xs font-semibold text-emerald-700"; cs.innerText = `✅ ปกติ ไม่มีการออกนอกหน้าจอระหว่างทำแบบทดสอบ`; }
       document.getElementById('result-box').classList.remove('hidden'); document.getElementById('save-msg').innerText = ''; document.getElementById('result-box').scrollIntoView({ behavior: 'smooth' });
     }
-    function submitProgress() {
+    async function submitProgress() {
       if (!currentStudent) return;
       const btn = document.getElementById('save-btn'); btn.disabled = true; btn.innerText = 'กำลังบันทึก...';
       const lid = lessons[currentUnit].id, log = lastScoreStr + (tabSwitchCount > 0 ? ` | ออกนอกจอ ${tabSwitchCount} ครั้ง` : ` | ปกติ`);
-      google.script.run.withSuccessHandler(res => {
+      try {
+        const response = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'saveProgress', studentId: currentStudent.id, studentName: currentStudent.name, className: currentStudent.className, lessonId: lid, scoreText: log })
+        });
+        const res = await response.json();
         btn.disabled = false; btn.innerText = 'STAMP & บันทึกผลการเรียนลง Plab-port';
         document.getElementById('save-msg').innerText = res.message;
         if (res.ok) { studentProgress[lid] = "Completed (" + log + ")"; updateStudentUI(); document.getElementById('banner-unit-status').innerText = getUnitStatusBadge(currentUnit).text; }
-      }).saveProgress(currentStudent.id, currentStudent.name, currentStudent.className, lid, log);
+      } catch (err) {
+        btn.disabled = false; btn.innerText = 'STAMP & บันทึกผลการเรียนลง Plab-port';
+        document.getElementById('save-msg').innerText = 'บันทึกไม่สำเร็จ: ' + err.message;
+      }
     }
 
     window.onload = function() {
       currentUnit = lessons[INITIAL_UNIT] ? INITIAL_UNIT : "3.1";
       currentModule = currentUnit.startsWith("4.") ? "4" : (["CC","CU","EX"].some(p => currentUnit.startsWith(p)) ? "extra" : "3");
-      if (document.getElementById('sid-input').value.trim()) loginStudent(); else showView('login');
+      if (INITIAL_SID) {
+        document.getElementById('sid-input').value = INITIAL_SID;
+        loginStudent();
+      } else {
+        showView('login');
+      }
     };
   </script>
 </body>
