@@ -401,26 +401,22 @@
         const student = data.student;
         if (!student) { resetBtn(); errEl.innerText = 'ไม่พบรหัสนักเรียนนี้ในรายชื่อปกติของเทอม 2/2569 ค่ะ'; errEl.classList.remove('hidden'); return; }
         if (student.blocked) { resetBtn(); errEl.innerText = `🔒 รายวิชานี้เปิดให้เฉพาะนักเรียนชั้น ม.4 เท่านั้นค่ะ (รหัสของคุณอยู่ห้อง ${student.className})`; errEl.classList.remove('hidden'); return; }
+        
         currentStudent = student;
-        loadLocalSubProgress();
-        try {
-          const pRes = await fetch(`${API_URL}?action=progress&sid=${encodeURIComponent(student.id)}`);
-          const pData = await pRes.json();
-          studentProgress = pData.progress || {};
-          if (pData.subProgress) {
-            applySubProgressPayload(pData.subProgress);
-            try { localStorage.setItem(`plabport_sub_${student.id}`, JSON.stringify(pData.subProgress)); } catch (e) {}
-          } else {
-            applySubProgressPayload(null);
-            try { localStorage.removeItem(`plabport_sub_${student.id}`); } catch (e) {}
-          }
-        } catch (e) { studentProgress = {}; }
+        studentProgress = data.progress || {};
+        if (data.subProgress) {
+          applySubProgressPayload(data.subProgress);
+          try { localStorage.setItem(`plabport_sub_${student.id}`, JSON.stringify(data.subProgress)); } catch (e) {}
+        } else {
+          applySubProgressPayload(null);
+          try { localStorage.removeItem(`plabport_sub_${student.id}`); } catch (e) {}
+        }
         resetBtn(); updateStudentUI(); showView('modules');
       } catch (err) {
         resetBtn(); errEl.innerText = 'เกิดข้อผิดพลาดในการเชื่อมต่อ: ' + err.message; errEl.classList.remove('hidden');
       }
     }
-
+    
     function isUnitCompleted(u) { return Boolean(studentProgress[lessons[u].id]); }
     function hasUnitSpeakPassed(u) {
       if (studentProgress[lessons[u].id + '-SPEAK']) return true;
@@ -693,30 +689,30 @@
       const antiCheatTxt = tabSwitchCount > 0 ? `ออกนอกจอ ${tabSwitchCount} ครั้ง` : `ปกติ`;
       const log = `${readTxt} | ${listenTxt} | ${speakTxt} | ควิซ ${lastScoreStr} | ${antiCheatTxt}`;
       try {
-        const response = await fetch(API_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'saveProgress', studentId: currentStudent.id, studentName: currentStudent.name, className: currentStudent.className, lessonId: lid, scoreText: log })
-        });
+        const qs = new URLSearchParams({
+          action: 'saveProgress',
+          studentId: currentStudent.id,
+          studentName: currentStudent.name,
+          className: currentStudent.className,
+          lessonId: lid,
+          scoreText: log
+        }).toString();
+        const response = await fetch(`${API_URL}?${qs}`);
         const res = await response.json();
         btn.disabled = false; btn.innerText = 'STAMP & บันทึกผลการเรียนลง Plab-port';
         document.getElementById('save-msg').innerText = res.message;
 
         if (res.ok) {
-          // 1. ปิดระบบกันสลับแท็บทันทีที่ส่งสำเร็จ จะได้ไม่ขึ้นแจ้งเตือนอีก
           isQuizActive = false;
           const c = document.getElementById('cheat-counter-badge');
           if (c) {
             c.innerText = `✅ ส่งคำตอบเรียบร้อยแล้ว`;
             c.className = "text-xs font-semibold px-3 py-1 rounded-full bg-sky-100 text-sky-700 border border-sky-200";
           }
-
-          // 2. อัปเดตสถานะความคืบหน้า
           studentProgress[lid] = "Completed (" + log + ")";
           updateStudentUI();
           document.getElementById('banner-unit-status').innerText = getUnitStatusBadge(currentUnit).text;
 
-          // 3. แสดงปุ่มไปบทถัดไป & ปุ่มกลับหน้าเลือก Module
           const curIdx = UNIT_META.findIndex(u => u.key === currentUnit);
           const nextUnit = (curIdx >= 0 && curIdx < UNIT_META.length - 1) ? UNIT_META[curIdx + 1] : null;
           let navHtml = `<div class="pt-3 flex flex-wrap justify-center gap-2">`;
