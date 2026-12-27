@@ -248,7 +248,8 @@
       { key: "EX2", icon: "🌊", label: "Ext2: Tsunami Memorial", mod: "extra" }
     ];
 
-    let currentUnit = "3.1", currentModule = "3", currentStudent = null, studentProgress = {}, lastScoreStr = "", speakStatus = {}, unitTabVisited = {}, unitAudioProgress = {};
+    let currentUnit = "3.1", currentModule = "3", currentStudent = null, studentProgress = {}, lastScoreStr = "";
+    let speakStatus = {}, speakAttempts = {}, unitTabVisited = {}, unitAudioProgress = {}, listenBestScores = {};
     let tabSwitchCount = 0, isQuizActive = false, listenPool = [], listenIndex = 0, listenScore = 0, listenAnswered = false, mediaRecorder = null, audioChunks = [];
 
     document.addEventListener("visibilitychange", () => {
@@ -295,7 +296,7 @@
       "EX2": { id: "M4-EX2", badge: "Extended Reading 2 • Disaster Memorial", title: "Tsunami Memorial", desc: "รำลึก 10 ปีเหตุการณ์สึนามิในมหาสมุทรอินเดียและการช่วยเหลือฟื้นฟู", banner: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80", bookPageNotice: "📖 อ่านบทความเรื่อง 'Tsunami-Memorial' ได้ที่หนังสือเรียน หน้า 105", readingTitle: "Tsunami Memorial (สรุปย่อ)", readingEn: "On 26 December 2014, thousands of people observed the 10th anniversary of the Indian Ocean tsunami, which killed more than 220,000 people. People worldwide donated over $14 billion for short-term and long-term recovery. Claudia Geist, a German survivor, returned to Khao Lak, Thailand to mark the occasion and remember those lost.", readingTh: "เมื่อวันที่ 26 ธันวาคม 2014 ผู้คนทั่วโลกร่วมรำลึกครบรอบ 10 ปีเหตุการณ์สึนามิในมหาสมุทรอินเดีย ซึ่งคร่าชีวิตผู้คนกว่า 220,000 คน ทั่วโลกบริจาคเงินกว่า 14 พันล้านดอลลาร์เพื่อฟื้นฟูทั้งระยะสั้นและระยะยาว คลอเดีย ไกสต์ ผู้รอดชีวิตชาวเยอรมัน ได้กลับมาที่เขาหลัก ประเทศไทย เพื่อร่วมพิธีรำลึก", vocab: [ { icon: "🕊️", word: "anniversary", th: "วันครบรอบ", ex: "They observed the 10th anniversary of the tsunami." }, { icon: "🤝", word: "survivor", th: "ผู้รอดชีวิต", ex: "Claudia Geist was a German tsunami survivor." }, { icon: "💰", word: "donate", th: "บริจาค", ex: "People donated more than $14 billion." }, { icon: "🏗️", word: "recovery", th: "การฟื้นฟู", ex: "Long-term recovery included rebuilding homes." } ], tip: "<b>Reading Tip:</b> เหตุการณ์สึนามิเกิดเมื่อ <b>26 ธันวาคม 2004</b> (ครบรอบ 10 ปีเมื่อ 26 ธ.ค. 2014)", speakTitle: "ฝึกออกเสียงคำศัพท์จากบทอ่าน", speaking: [ { label: "Event", text: "the tenth anniversary of the tsunami", note: "เน้นเสียงที่ anniversary" }, { label: "Help", text: "short-term and long-term recovery", note: "เน้นคำว่า recovery" }, { label: "Message", text: "a call to remember and never forget", note: "เน้นคำว่า remember" } ], questions: [ { q: "1. (หน้า 105) What did people observe on 26 December 2014?", opts: ["the 5th anniversary", "the 10th anniversary of the tsunami", "the day it happened"], ans: 1 }, { q: "2. (หน้า 105) Where did Claudia Geist return to for the occasion?", opts: ["Khao Lak, Thailand", "Phuket only", "Indonesia"], ans: 0 }, { q: "3. (หน้า 105) More than how much money was donated worldwide?", opts: ["$14 million", "$14 billion", "$220,000"], ans: 1 } ] }
     };
 
-    // ==================== localStorage: จำสถานะ อ่าน & ฟัง ====================
+    // ==================== localStorage: จำสถานะ อ่าน, ฟัง, พูด และจำนวนรอบ ====================
     function saveLocalSubProgress() {
       if (!currentStudent) return;
       const key = `plabport_sub_${currentStudent.id}`;
@@ -303,18 +304,29 @@
       Object.keys(unitAudioProgress).forEach(u => {
         audioObj[u] = { reading: Boolean(unitAudioProgress[u].reading), vocab: Array.from(unitAudioProgress[u].vocab || []) };
       });
-      try { localStorage.setItem(key, JSON.stringify({ audio: audioObj, visited: unitTabVisited })); } catch (e) {}
+      try {
+        localStorage.setItem(key, JSON.stringify({
+          audio: audioObj,
+          visited: unitTabVisited,
+          listenBestScores: listenBestScores,
+          speakStatus: speakStatus,
+          speakAttempts: speakAttempts
+        }));
+      } catch (e) {}
     }
 
     function loadLocalSubProgress() {
       if (!currentStudent) return;
-      unitAudioProgress = {}; unitTabVisited = {};
+      unitAudioProgress = {}; unitTabVisited = {}; listenBestScores = {}; speakStatus = {}; speakAttempts = {};
       const raw = localStorage.getItem(`plabport_sub_${currentStudent.id}`);
       if (!raw) return;
       try {
         const data = JSON.parse(raw);
         if (data.audio) { Object.keys(data.audio).forEach(u => { unitAudioProgress[u] = { reading: Boolean(data.audio[u].reading), vocab: new Set(data.audio[u].vocab || []) }; }); }
         if (data.visited) unitTabVisited = data.visited;
+        if (data.listenBestScores) listenBestScores = data.listenBestScores;
+        if (data.speakStatus) speakStatus = data.speakStatus;
+        if (data.speakAttempts) speakAttempts = data.speakAttempts;
       } catch (e) {}
     }
 
@@ -351,7 +363,7 @@
       document.getElementById('lesson-module-title').innerText = titles[m] || "Plab-port M.4 Core";
       renderUnitTabs(); switchUnit(currentUnit); showView('lesson');
     }
-    function logoutStudent() { currentStudent = null; studentProgress = {}; unitTabVisited = {}; unitAudioProgress = {}; document.getElementById('sid-input').value = ''; document.getElementById('login-error').classList.add('hidden'); showView('login'); }
+    function logoutStudent() { currentStudent = null; studentProgress = {}; unitTabVisited = {}; unitAudioProgress = {}; listenBestScores = {}; speakStatus = {}; speakAttempts = {}; document.getElementById('sid-input').value = ''; document.getElementById('login-error').classList.add('hidden'); showView('login'); }
 
     // ==================== API: เชื่อมต่อกับ Google Apps Script ด้วย fetch() ====================
     async function loginStudent() {
@@ -379,7 +391,11 @@
     }
 
     function isUnitCompleted(u) { return Boolean(studentProgress[lessons[u].id]); }
-    function hasUnitSpeakPassed(u) { return Boolean(studentProgress[lessons[u].id + '-SPEAK']); }
+    function hasUnitSpeakPassed(u) {
+      if (studentProgress[lessons[u].id + '-SPEAK']) return true;
+      const items = (lessons[u] && lessons[u].speaking) ? lessons[u].speaking : [];
+      return items.some((_, i) => (speakAttempts[u + '_' + i] || 0) > 0);
+    }
     function getUnitStatusBadge(u) {
       if (isUnitCompleted(u)) return { text: '✅ ผ่านแล้ว', cls: 'bg-emerald-100 text-emerald-700 border-emerald-200' };
       if (hasUnitSpeakPassed(u)) return { text: '⏳ ฝึกพูดแล้ว', cls: 'bg-amber-100 text-amber-700 border-amber-200' };
@@ -444,8 +460,12 @@
       const box = document.getElementById('sub-content-listen');
       if (listenIndex >= listenPool.length) {
         if (!unitTabVisited[currentUnit]) unitTabVisited[currentUnit] = { listen: false };
-        unitTabVisited[currentUnit].listen = true; saveLocalSubProgress(); updateUnitSubProgress();
-        box.innerHTML = `<div class="text-center py-6 space-y-4"><div class="text-5xl">🎧🏆</div><h3 class="text-xl font-bold text-sky-900">จบด่านฟังคำศัพท์แล้ว!</h3><p class="text-sm text-slate-600">ได้คะแนน <b class="text-emerald-600 text-lg">${listenScore} / ${listenPool.length}</b></p><p class="text-xs font-semibold text-emerald-700">✅ ปลดล็อกจุด 🎧 ฟัง เรียบร้อยแล้ว</p><div class="flex flex-wrap justify-center gap-2 pt-2"><button onclick="startListenGame()" class="px-5 py-2.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-800 text-sm font-semibold transition">🔄 เล่นอีกรอบ</button><button onclick="switchSubTab('speak')" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold shadow transition">ไปฝึกพูด →</button></div></div>`;
+        unitTabVisited[currentUnit].listen = true;
+        if (!listenBestScores[currentUnit] || listenScore > listenBestScores[currentUnit]) {
+          listenBestScores[currentUnit] = listenScore;
+        }
+        saveLocalSubProgress(); updateUnitSubProgress();
+        box.innerHTML = `<div class="text-center py-6 space-y-4"><div class="text-5xl">🎧🏆</div><h3 class="text-xl font-bold text-sky-900">จบด่านฟังคำศัพท์แล้ว!</h3><p class="text-sm text-slate-600">รอบนี้ได้ <b class="text-emerald-600 text-lg">${listenScore} / ${listenPool.length}</b> (ดีที่สุด ${listenBestScores[currentUnit]} / ${listenPool.length})</p><p class="text-xs font-semibold text-emerald-700">✅ ปลดล็อกจุด 🎧 ฟัง เรียบร้อยแล้ว</p><div class="flex flex-wrap justify-center gap-2 pt-2"><button onclick="startListenGame()" class="px-5 py-2.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-800 text-sm font-semibold transition">🔄 เล่นอีกรอบ</button><button onclick="switchSubTab('speak')" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold shadow transition">ไปฝึกพูด →</button></div></div>`;
         return;
       }
       listenAnswered = false;
@@ -464,18 +484,31 @@
       setTimeout(() => { listenIndex++; renderListenQuestion(); }, 1100);
     }
 
+    // ==================== ฝึกพูด: จำกัด 3 รอบ/ประโยค + คิด % เฉลี่ย ====================
+    function getSpeakAveragePct(u) {
+      const items = (lessons[u] && lessons[u].speaking) ? lessons[u].speaking : [];
+      if (!items.length) return 0;
+      let sum = 0;
+      items.forEach((_, i) => { sum += (speakStatus[u + '_' + i] || 0); });
+      return Math.round(sum / items.length);
+    }
+
     function updateSpeakProgressBar() {
       const items = lessons[currentUnit].speaking || [], total = items.length;
-      let passed = 0; items.forEach((_, i) => { if ((speakStatus[currentUnit + '_' + i] || 0) >= 80) passed++; });
-      const pct = total ? Math.round((passed / total) * 100) : 0;
+      const avgPct = getSpeakAveragePct(currentUnit);
       const bar = document.getElementById('speak-progress-bar'), lbl = document.getElementById('speak-progress-text'), badge = document.getElementById('speak-master-badge');
-      if (bar) bar.style.width = pct + '%'; if (lbl) lbl.innerText = `ผ่านเกณฑ์ (≥80%) แล้ว ${passed} / ${total} ข้อ (${pct}%)`;
-      if (badge) badge.classList.toggle('hidden', passed < Math.ceil(total * 0.8));
+      if (bar) bar.style.width = avgPct + '%';
+      if (lbl) lbl.innerText = `คะแนนพูดเฉลี่ย: ${avgPct}% (จาก ${total} ประโยค)`;
+      if (badge) {
+        const hasAnyAttempt = items.some((_, i) => (speakAttempts[currentUnit + '_' + i] || 0) > 0);
+        badge.classList.toggle('hidden', !hasAnyAttempt);
+      }
     }
+
     async function submitSpeakProgress() {
       if (!currentStudent) return;
-      const items = lessons[currentUnit].speaking || []; let passed = 0; items.forEach((_, i) => { if ((speakStatus[currentUnit + '_' + i] || 0) >= 80) passed++; });
-      const scoreStr = `Speak ${passed}/${items.length}`, lid = lessons[currentUnit].id + '-SPEAK';
+      const avgPct = getSpeakAveragePct(currentUnit);
+      const scoreStr = `พูดเฉลี่ย ${avgPct}%`, lid = lessons[currentUnit].id + '-SPEAK';
       try {
         const response = await fetch(API_URL, {
           method: 'POST',
@@ -487,31 +520,103 @@
         studentProgress[lid] = "Completed (" + scoreStr + ")"; updateStudentUI(); alert(res.message);
       } catch (err) { alert('บันทึกไม่สำเร็จ: ' + err.message); }
     }
+
     function renderSpeakTab() {
       const l = lessons[currentUnit], items = l.speaking || [];
-      let html = `<div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-100 space-y-2.5"><div class="text-sm font-bold text-indigo-900">🎤 ${l.speakTitle || 'ฝึกพูดออกเสียง'}</div><div class="flex items-center justify-between text-xs font-semibold text-indigo-800"><span>🎯 เกณฑ์ผ่าน ≥ 80% ต่อข้อ</span><span id="speak-progress-text">ผ่านแล้ว 0 / ${items.length} ข้อ (0%)</span></div><div class="w-full h-3 bg-white rounded-full overflow-hidden border border-indigo-100"><div id="speak-progress-bar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div></div><div id="speak-master-badge" class="hidden pt-1 flex flex-wrap items-center justify-between gap-2"><span class="text-xs font-bold text-emerald-700">🏆 ผ่านเกณฑ์การฝึกพูดของบทนี้แล้ว!</span><button onclick="submitSpeakProgress()" class="px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow">STAMP คะแนนฝึกพูด</button></div></div><div class="space-y-4">`;
+      let html = `<div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-100 space-y-2.5">
+        <div class="text-sm font-bold text-indigo-900">🎤 ${l.speakTitle || 'ฝึกพูดออกเสียง'}</div>
+        <div class="flex items-center justify-between text-xs font-semibold text-indigo-800">
+          <span>🎯 พูดได้สูงสุด 3 รอบ / ประโยค (คิด % ที่ดีที่สุด)</span>
+          <span id="speak-progress-text">คะแนนพูดเฉลี่ย: 0%</span>
+        </div>
+        <div class="w-full h-3 bg-white rounded-full overflow-hidden border border-indigo-100">
+          <div id="speak-progress-bar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <div id="speak-master-badge" class="hidden pt-1 flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-bold text-emerald-700">📌 พร้อมบันทึกคะแนนพูดเฉลี่ยแล้ว</span>
+          <button onclick="submitSpeakProgress()" class="px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow">STAMP คะแนนฝึกพูด</button>
+        </div>
+      </div><div class="space-y-4">`;
       items.forEach((it, i) => {
-        const s = it.text.replace(/'/g, "\\'"), best = speakStatus[currentUnit + '_' + i] || 0, ok = best >= 80;
-        html += `<div class="p-4 rounded-2xl bg-white border ${ok?'border-emerald-400':'border-slate-200'} shadow-sm space-y-3" id="speak-card-${i}"><div class="flex items-center justify-between gap-2"><span class="text-xs font-bold px-2.5 py-1 rounded-full bg-sky-100 text-sky-800">${i+1}. ${it.label}</span><span id="speak-badge-${i}" class="text-[11px] font-bold px-2 py-0.5 rounded-full ${ok?'bg-emerald-100 text-emerald-700':'bg-slate-100 text-slate-500'}">${ok?`✅ ผ่าน (${best}%)`:(best>0?`ล่าสุด ${best}%`:'รอฝึกพูด')}</span></div><div class="text-lg font-bold text-slate-800">"${it.text}"</div><div class="text-[11px] text-slate-500">คำแนะนำ: ${it.note}</div><div class="flex flex-wrap gap-2"><button onclick="speakText('${s}', 0.85)" class="px-4 py-2 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-800 text-xs font-semibold transition">🔊 ฟังต้นแบบ</button><button id="mic-btn-${i}" onclick="startSpeechCheck(${i}, '${s}')" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold transition">🎤 พูดตาม (ตรวจเสียง)</button></div><div id="speak-res-${i}" class="text-xs text-slate-600 min-h-[20px]"></div></div>`;
+        const s = it.text.replace(/'/g, "\\'"), k = currentUnit + '_' + i;
+        const best = speakStatus[k] || 0, used = speakAttempts[k] || 0, left = Math.max(0, 3 - used), locked = left <= 0;
+        html += `<div class="p-4 rounded-2xl bg-white border ${best >= 80 ? 'border-emerald-400' : 'border-slate-200'} shadow-sm space-y-3" id="speak-card-${i}">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-sky-100 text-sky-800">${i+1}. ${it.label}</span>
+            <span id="speak-badge-${i}" class="text-[11px] font-bold px-2 py-0.5 rounded-full ${best > 0 ? (best >= 80 ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700') : 'bg-slate-100 text-slate-500'}">${best > 0 ? `ดีที่สุด ${best}% (${used}/3 รอบ)` : `รอฝึกพูด (0/3 รอบ)`}</span>
+          </div>
+          <div class="text-lg font-bold text-slate-800">"${it.text}"</div>
+          <div class="text-[11px] text-slate-500">คำแนะนำ: ${it.note}</div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="speakText('${s}', 0.85)" class="px-4 py-2 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-800 text-xs font-semibold transition">🔊 ฟังต้นแบบ</button>
+            <button id="mic-btn-${i}" onclick="startSpeechCheck(${i}, '${s}')" ${locked ? 'disabled' : ''} class="px-4 py-2 rounded-xl ${locked ? 'bg-slate-300 text-slate-500 cursor-not-allowed' : 'bg-rose-600 hover:bg-rose-700 text-white'} text-xs font-semibold transition">${locked ? '🔒 ครบ 3 รอบแล้ว' : `🎤 พูดตาม (เหลือ ${left} รอบ)`}</button>
+          </div>
+          <div id="speak-res-${i}" class="text-xs text-slate-600 min-h-[20px]"></div>
+        </div>`;
       });
-      document.getElementById('sub-content-speak').innerHTML = html + `</div><div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3"><div class="text-sm font-bold text-slate-700">🔴 อัดเสียงฟังเทียบตัวเอง (ไม่เปลืองพื้นที่ Drive)</div><div class="flex flex-wrap gap-2"><button id="rec-start" onclick="startSelfRecord()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold">● เริ่มอัดเสียง</button><button id="rec-stop" onclick="stopSelfRecord()" disabled class="px-4 py-2 rounded-xl bg-slate-300 text-slate-600 text-xs font-semibold">■ หยุดอัด</button></div><audio id="self-audio" controls class="w-full hidden h-10"></audio></div><button onclick="switchSubTab('quiz')" class="w-full py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold text-sm shadow transition">พร้อมแล้ว! ไปทำแบบทดสอบ →</button>`;
+      document.getElementById('sub-content-speak').innerHTML = html + `</div>
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+          <div class="text-sm font-bold text-slate-700">🔴 อัดเสียงฟังเทียบตัวเอง (ไม่เปลืองพื้นที่ Drive)</div>
+          <div class="flex flex-wrap gap-2">
+            <button id="rec-start" onclick="startSelfRecord()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold">● เริ่มอัดเสียง</button>
+            <button id="rec-stop" onclick="stopSelfRecord()" disabled class="px-4 py-2 rounded-xl bg-slate-300 text-slate-600 text-xs font-semibold">■ หยุดอัด</button>
+          </div>
+          <audio id="self-audio" controls class="w-full hidden h-10"></audio>
+        </div>
+        <button onclick="switchSubTab('quiz')" class="w-full py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold text-sm shadow transition">พร้อมแล้ว! ไปทำแบบทดสอบ →</button>`;
       updateSpeakProgressBar();
     }
+
     function startSpeechCheck(idx, targetText) {
-      const SR = window.SpeechRecognition || window.webkitSpeechRecognition, resEl = document.getElementById('speak-res-'+idx), btn = document.getElementById('mic-btn-'+idx), card = document.getElementById('speak-card-'+idx), badge = document.getElementById('speak-badge-'+idx);
+      const k = currentUnit + '_' + idx;
+      const used = speakAttempts[k] || 0;
+      if (used >= 3) { alert('ใช้สิทธิ์พูดครบ 3 รอบสำหรับประโยคนี้แล้วค่ะ'); return; }
+
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const resEl = document.getElementById('speak-res-' + idx), btn = document.getElementById('mic-btn-' + idx), card = document.getElementById('speak-card-' + idx), badge = document.getElementById('speak-badge-' + idx);
       if (!SR) { resEl.innerHTML = `<span class="text-amber-700">เบราว์เซอร์นี้ไม่รองรับการตรวจเสียงอัตโนมัติ แนะนำให้เปิดบน Google Chrome ค่ะ</span>`; return; }
-      const r = new SR(); r.lang = 'en-US'; r.interimResults = false; btn.classList.add('pulse-mic'); btn.innerText = 'กำลังฟัง...'; resEl.innerText = 'พูดได้เลยค่ะ...';
+
+      const r = new SR(); r.lang = 'en-US'; r.interimResults = false;
+      btn.classList.add('pulse-mic'); btn.innerText = 'กำลังฟัง...'; resEl.innerText = 'พูดได้เลยค่ะ...';
       r.onresult = e => {
+        speakAttempts[k] = (speakAttempts[k] || 0) + 1;
+        const newUsed = speakAttempts[k], left = Math.max(0, 3 - newUsed);
         const sp = e.results[0][0].transcript, cl = s => s.toLowerCase().replace(/[^a-z0-9\s]/g,'').trim().split(/\s+/).filter(Boolean);
-        const tw = cl(targetText), sw = cl(sp), pct = Math.round((tw.filter(w => sw.includes(w)).length / tw.length) * 100), k = currentUnit + '_' + idx;
+        const tw = cl(targetText), sw = cl(sp), pct = Math.round((tw.filter(w => sw.includes(w)).length / tw.length) * 100);
         if (!speakStatus[k] || pct > speakStatus[k]) speakStatus[k] = pct;
-        if (pct >= 80) { card.classList.replace('border-slate-200','border-emerald-400'); badge.className = "text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700"; badge.innerText = `✅ ผ่าน (${speakStatus[k]}%)`; resEl.innerHTML = `คุณพูดว่า: <b>"${sp}"</b> — ความตรง <b class="text-emerald-600">${pct}%</b> ✨ ผ่านเกณฑ์!`; }
-        else { badge.className = "text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-700"; badge.innerText = `ล่าสุด ${speakStatus[k]}%`; resEl.innerHTML = `คุณพูดว่า: <b>"${sp}"</b> — ความตรง <b class="text-amber-600">${pct}%</b> (ต้อง ≥ 80% ลองกดฟังแล้วพูดอีกรอบนะคะ)`; }
+        const best = speakStatus[k];
+        saveLocalSubProgress();
+
+        if (best >= 80) {
+          card.classList.replace('border-slate-200','border-emerald-400');
+          badge.className = "text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700";
+        } else {
+          badge.className = "text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-700";
+        }
+        badge.innerText = `ดีที่สุด ${best}% (${newUsed}/3 รอบ)`;
+        resEl.innerHTML = `รอบที่ ${newUsed}/3 คุณพูดว่า: <b>"${sp}"</b> — รอบนี้ได้ <b>${pct}%</b> (สูงสุด ${best}%)`;
+
+        if (left <= 0) {
+          btn.disabled = true;
+          btn.className = "px-4 py-2 rounded-xl bg-slate-300 text-slate-500 cursor-not-allowed text-xs font-semibold transition";
+          btn.innerText = '🔒 ครบ 3 รอบแล้ว';
+        } else {
+          btn.innerText = `🎤 พูดตาม (เหลือ ${left} รอบ)`;
+        }
         updateSpeakProgressBar();
+        updateUnitSubProgress();
       };
-      r.onerror = (e) => { resEl.innerHTML = `<span class="text-rose-600">Error: ${e.error} (ลองกดอนุญาตสิทธิ์ไมโครโฟนบนเบราว์เซอร์แล้วกดใหม่ค่ะ)</span>`; };
-      r.onend = () => { btn.classList.remove('pulse-mic'); btn.innerText = '🎤 พูดตาม (ตรวจเสียง)'; }; r.start();
+      r.onerror = (e) => {
+        resEl.innerHTML = `<span class="text-rose-600">Error: ${e.error} (รอบนี้ไม่ถูกหักสิทธิ์ค่ะ ลองกดใหม่นะคะ)</span>`;
+      };
+      r.onend = () => {
+        btn.classList.remove('pulse-mic');
+        const leftNow = Math.max(0, 3 - (speakAttempts[k] || 0));
+        if (leftNow > 0) btn.innerText = `🎤 พูดตาม (เหลือ ${leftNow} รอบ)`;
+      };
+      r.start();
     }
+
     async function startSelfRecord() {
       try {
         const stream = await navigator.mediaDevices.getUserMedia({ audio: true }); audioChunks = []; mediaRecorder = new MediaRecorder(stream);
@@ -548,7 +653,14 @@
     async function submitProgress() {
       if (!currentStudent) return;
       const btn = document.getElementById('save-btn'); btn.disabled = true; btn.innerText = 'กำลังบันทึก...';
-      const lid = lessons[currentUnit].id, log = lastScoreStr + (tabSwitchCount > 0 ? ` | ออกนอกจอ ${tabSwitchCount} ครั้ง` : ` | ปกติ`);
+      const lid = lessons[currentUnit].id;
+      const lObj = lessons[currentUnit];
+      const readTxt = isVocabReadDone(currentUnit) ? "อ่านครบ" : "ยังไม่ครบ";
+      const listenBest = listenBestScores[currentUnit] || 0;
+      const listenTxt = `ฟัง ${listenBest}/${lObj.vocab.length}`;
+      const speakTxt = `พูดเฉลี่ย ${getSpeakAveragePct(currentUnit)}%`;
+      const antiCheatTxt = tabSwitchCount > 0 ? `ออกนอกจอ ${tabSwitchCount} ครั้ง` : `ปกติ`;
+      const log = `${readTxt} | ${listenTxt} | ${speakTxt} | ควิซ ${lastScoreStr} | ${antiCheatTxt}`;
       try {
         const response = await fetch(API_URL, {
           method: 'POST',
