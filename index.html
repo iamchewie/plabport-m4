@@ -251,6 +251,7 @@
     let currentUnit = "3.1", currentModule = "3", currentStudent = null, studentProgress = {}, lastScoreStr = "";
     let speakStatus = {}, speakAttempts = {}, unitTabVisited = {}, unitAudioProgress = {}, listenBestScores = {};
     let tabSwitchCount = 0, isQuizActive = false, listenPool = [], listenIndex = 0, listenScore = 0, listenAnswered = false, mediaRecorder = null, audioChunks = [];
+    let syncTimer = null;
 
     document.addEventListener("visibilitychange", () => {
       if (document.hidden && isQuizActive) {
@@ -296,38 +297,61 @@
       "EX2": { id: "M4-EX2", badge: "Extended Reading 2 • Disaster Memorial", title: "Tsunami Memorial", desc: "รำลึก 10 ปีเหตุการณ์สึนามิในมหาสมุทรอินเดียและการช่วยเหลือฟื้นฟู", banner: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80", bookPageNotice: "📖 อ่านบทความเรื่อง 'Tsunami-Memorial' ได้ที่หนังสือเรียน หน้า 105", readingTitle: "Tsunami Memorial (สรุปย่อ)", readingEn: "On 26 December 2014, thousands of people observed the 10th anniversary of the Indian Ocean tsunami, which killed more than 220,000 people. People worldwide donated over $14 billion for short-term and long-term recovery. Claudia Geist, a German survivor, returned to Khao Lak, Thailand to mark the occasion and remember those lost.", readingTh: "เมื่อวันที่ 26 ธันวาคม 2014 ผู้คนทั่วโลกร่วมรำลึกครบรอบ 10 ปีเหตุการณ์สึนามิในมหาสมุทรอินเดีย ซึ่งคร่าชีวิตผู้คนกว่า 220,000 คน ทั่วโลกบริจาคเงินกว่า 14 พันล้านดอลลาร์เพื่อฟื้นฟูทั้งระยะสั้นและระยะยาว คลอเดีย ไกสต์ ผู้รอดชีวิตชาวเยอรมัน ได้กลับมาที่เขาหลัก ประเทศไทย เพื่อร่วมพิธีรำลึก", vocab: [ { icon: "🕊️", word: "anniversary", th: "วันครบรอบ", ex: "They observed the 10th anniversary of the tsunami." }, { icon: "🤝", word: "survivor", th: "ผู้รอดชีวิต", ex: "Claudia Geist was a German tsunami survivor." }, { icon: "💰", word: "donate", th: "บริจาค", ex: "People donated more than $14 billion." }, { icon: "🏗️", word: "recovery", th: "การฟื้นฟู", ex: "Long-term recovery included rebuilding homes." } ], tip: "<b>Reading Tip:</b> เหตุการณ์สึนามิเกิดเมื่อ <b>26 ธันวาคม 2004</b> (ครบรอบ 10 ปีเมื่อ 26 ธ.ค. 2014)", speakTitle: "ฝึกออกเสียงคำศัพท์จากบทอ่าน", speaking: [ { label: "Event", text: "the tenth anniversary of the tsunami", note: "เน้นเสียงที่ anniversary" }, { label: "Help", text: "short-term and long-term recovery", note: "เน้นคำว่า recovery" }, { label: "Message", text: "a call to remember and never forget", note: "เน้นคำว่า remember" } ], questions: [ { q: "1. (หน้า 105) What did people observe on 26 December 2014?", opts: ["the 5th anniversary", "the 10th anniversary of the tsunami", "the day it happened"], ans: 1 }, { q: "2. (หน้า 105) Where did Claudia Geist return to for the occasion?", opts: ["Khao Lak, Thailand", "Phuket only", "Indonesia"], ans: 0 }, { q: "3. (หน้า 105) More than how much money was donated worldwide?", opts: ["$14 million", "$14 billion", "$220,000"], ans: 1 } ] }
     };
 
-    // ==================== localStorage: จำสถานะ อ่าน, ฟัง, พูด และจำนวนรอบ ====================
-    function saveLocalSubProgress() {
-      if (!currentStudent) return;
-      const key = `plabport_sub_${currentStudent.id}`;
+    // ==================== Hybrid Sync: localStorage + Google Sheets (Sub_Progress) ====================
+    function buildSubProgressPayload() {
       const audioObj = {};
       Object.keys(unitAudioProgress).forEach(u => {
         audioObj[u] = { reading: Boolean(unitAudioProgress[u].reading), vocab: Array.from(unitAudioProgress[u].vocab || []) };
       });
-      try {
-        localStorage.setItem(key, JSON.stringify({
-          audio: audioObj,
-          visited: unitTabVisited,
-          listenBestScores: listenBestScores,
-          speakStatus: speakStatus,
-          speakAttempts: speakAttempts
-        }));
-      } catch (e) {}
+      return {
+        audio: audioObj,
+        visited: unitTabVisited,
+        listenBestScores: listenBestScores,
+        speakStatus: speakStatus,
+        speakAttempts: speakAttempts
+      };
+    }
+
+    function applySubProgressPayload(data) {
+      unitAudioProgress = {}; unitTabVisited = {}; listenBestScores = {}; speakStatus = {}; speakAttempts = {};
+      if (!data) return;
+      if (data.audio) {
+        Object.keys(data.audio).forEach(u => {
+          unitAudioProgress[u] = { reading: Boolean(data.audio[u].reading), vocab: new Set(data.audio[u].vocab || []) };
+        });
+      }
+      if (data.visited) unitTabVisited = data.visited;
+      if (data.listenBestScores) listenBestScores = data.listenBestScores;
+      if (data.speakStatus) speakStatus = data.speakStatus;
+      if (data.speakAttempts) speakAttempts = data.speakAttempts;
+    }
+
+    function saveLocalSubProgress() {
+      if (!currentStudent) return;
+      const payload = buildSubProgressPayload();
+      const key = `plabport_sub_${currentStudent.id}`;
+      try { localStorage.setItem(key, JSON.stringify(payload)); } catch (e) {}
+
+      // ซิงก์ขึ้น Google Sheets อัตโนมัติแบบเบื้องหลัง (หน่วง 1.5 วิ กันยิงถี่เกิน)
+      if (syncTimer) clearTimeout(syncTimer);
+      syncTimer = setTimeout(() => {
+        fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'saveSubProgress',
+            studentId: currentStudent.id,
+            subData: payload
+          })
+        }).catch(() => {});
+      }, 1500);
     }
 
     function loadLocalSubProgress() {
       if (!currentStudent) return;
-      unitAudioProgress = {}; unitTabVisited = {}; listenBestScores = {}; speakStatus = {}; speakAttempts = {};
       const raw = localStorage.getItem(`plabport_sub_${currentStudent.id}`);
-      if (!raw) return;
-      try {
-        const data = JSON.parse(raw);
-        if (data.audio) { Object.keys(data.audio).forEach(u => { unitAudioProgress[u] = { reading: Boolean(data.audio[u].reading), vocab: new Set(data.audio[u].vocab || []) }; }); }
-        if (data.visited) unitTabVisited = data.visited;
-        if (data.listenBestScores) listenBestScores = data.listenBestScores;
-        if (data.speakStatus) speakStatus = data.speakStatus;
-        if (data.speakAttempts) speakAttempts = data.speakAttempts;
-      } catch (e) {}
+      if (!raw) { applySubProgressPayload(null); return; }
+      try { applySubProgressPayload(JSON.parse(raw)); } catch (e) { applySubProgressPayload(null); }
     }
 
     function getAudioState(u) { if (!unitAudioProgress[u]) unitAudioProgress[u] = { reading: false, vocab: new Set() }; return unitAudioProgress[u]; }
@@ -383,6 +407,13 @@
           const pRes = await fetch(`${API_URL}?action=progress&sid=${encodeURIComponent(student.id)}`);
           const pData = await pRes.json();
           studentProgress = pData.progress || {};
+          if (pData.subProgress) {
+            applySubProgressPayload(pData.subProgress);
+            try { localStorage.setItem(`plabport_sub_${student.id}`, JSON.stringify(pData.subProgress)); } catch (e) {}
+          } else {
+            applySubProgressPayload(null);
+            try { localStorage.removeItem(`plabport_sub_${student.id}`); } catch (e) {}
+          }
         } catch (e) { studentProgress = {}; }
         resetBtn(); updateStudentUI(); showView('modules');
       } catch (err) {
