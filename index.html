@@ -39,6 +39,15 @@ body:has(#view-login:not(.hidden)){padding-bottom:0!important}
 @media(max-width:560px){#view-modules .dh-top{padding:12px}#view-modules .dh-top-inner{align-items:stretch;flex-direction:column;gap:10px}#view-modules .dh-nav{justify-content:space-between;font-size:12px}#view-modules .dh-nav button{padding:7px 9px}#view-modules .dh-main{padding:12px}#view-modules .dh-welcome{padding:18px;min-height:180px}#view-modules .dh-welcome-text{max-width:100%}#view-modules .dh-welcome-art{width:90%;opacity:.55}#view-modules .dh-welcome:after{background:linear-gradient(90deg,#173e51 0%,#173e51b0 65%,#173e5140 100%)}#view-modules .dh-welcome p{font-size:14px}#view-modules .dh-pass{padding:12px;margin:12px 0 18px}#view-modules .dh-pass-top{flex-wrap:wrap;gap:8px}#view-modules #hub-overall-badge{width:100%;font-size:12px}#view-modules .dh-heading{align-items:flex-start;flex-wrap:wrap;gap:6px}#view-modules .dh-heading h2{font-size:20px}#view-modules .dh-count{font-size:10px;padding:6px 9px}#view-modules .dh-grid{grid-template-columns:1fr;gap:12px}#view-modules .dh-card:last-child{grid-column:auto}#view-modules .dh-card-art,#view-modules .dh-card:last-child .dh-card-art{height:156px}#view-modules .dh-desc{min-height:0}#view-modules .dh-footer{align-items:flex-start;flex-direction:column;gap:7px}}
 @media(prefers-reduced-motion:reduce){#view-modules .dh-route>div,#view-modules .dh-enter{transition:none}}
 </style>
+<style>
+/* M.4 V3 Learning Journey — route and lesson shell only */
+#view-lesson.hidden{display:none!important}body:has(#view-lesson:not(.hidden)){margin:0;background:#eaf2f3;padding-bottom:24px}#view-lesson{color:#173e51;min-height:100vh}#view-lesson *{box-sizing:border-box}#view-lesson button{font-family:inherit}#view-lesson .lj-header{background:#173e51;color:#fff;position:relative;overflow:hidden;border-bottom:4px solid #d9bf8c}#view-lesson .lj-header-inner{max-width:1200px;margin:auto;padding:18px 25px 25px}#view-lesson .lj-top{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #ffffff25;padding-bottom:13px;margin-bottom:18px}#view-lesson .lj-back{background:#ffffff12;color:#fff;border:1px solid #ffffff35;border-radius:9px;padding:8px 13px;cursor:pointer;text-align:left;font-size:13px;font-weight:800}#view-lesson .lj-back small{font-weight:500;color:#d5e6e9;margin-left:7px;font-size:12px}#view-lesson .lj-back:hover{background:#ffffff25}#view-lesson .lj-passenger{font-size:13px;color:#e3efef;overflow-wrap:anywhere;text-align:right}#view-lesson .lj-heading{display:flex;justify-content:space-between;align-items:end;gap:25px}#view-lesson .lj-kicker,#view-lesson .lj-eyebrow{font-size:11px;letter-spacing:.12em;font-weight:800;color:#e9cd97}#view-lesson .lj-heading h1{font-size:clamp(26px,3.5vw,40px);line-height:1.2;color:white;margin:5px 0;font-weight:850}#view-lesson .lj-heading p{font-size:14px;color:#dce9eb;margin:5px 0 0}#view-lesson .lj-total{min-width:245px;max-width:320px;background:#ffffff10;border:1px solid #ffffff25;border-radius:11px;padding:12px}#view-lesson .lj-total>div:first-child{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:10px;letter-spacing:.05em;color:#e7d1a7}#view-lesson .lj-total strong{font-size:14px;letter-spacing:0;color:white;white-space:nowrap}#view-lesson .lj-total small{font-size:11px;color:#dae8e9}#view-lesson .lj-track{height:7px;background:#ffffff22;border-radius:8px;overflow:hidden;margin:7px 0}#view-lesson #top-overall-bar{height:100%;background:#a9c5b6;border-radius:8px;transition:width .25s}#view-lesson .lj-main{max-width:1200px;margin:0 auto;padding:20px 24px;display:grid;gap:18px}#view-lesson .lj-route{background:#fff;border:1px solid #d9e5e7;border-radius:19px;padding:18px 20px;box-shadow:0 5px 18px #173e5109}#view-lesson .lj-route-top{display:flex;justify-content:space-between;align-items:center;gap:12px}#view-lesson .lj-eyebrow{color:#67838e}#view-lesson .lj-route h2{font-size:24px;line-height:1.2;margin:4px 0;font-weight:850}#view-lesson .lj-route p{font-size:13px;color:#617c87;margin:0}#view-lesson .lj-module-count{display:flex;align-items:center;gap:9px;background:#f2f7f3;padding:9px 12px;border:1px solid #dce8df;border-radius:12px;flex:none}#view-lesson .lj-module-count strong{display:block;font-size:20px;line-height:1.2;color:#3e6d64}#view-lesson .lj-module-count small{display:block;font-size:11px;color:#617a70}#view-lesson .lj-legend{display:flex;flex-wrap:wrap;gap:8px 17px;font-size:12px;color:#607983;margin:15px 0}#view-lesson .lj-legend>span{display:flex;align-items:center;gap:5px}#view-lesson .lj-key{display:grid;place-items:center;width:19px;height:19px;border-radius:50%;font-size:12px;font-weight:800;font-style:normal;background:#eaf0f1;color:#617b84}#view-lesson .lj-key.done{background:#dcece1;color:#39705e}#view-lesson .lj-key.underway{background:#f5e8ce;color:#836536}#view-lesson .lj-key.current{background:#24586b;color:white}#view-lesson .lj-stops{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;position:relative}#view-lesson .lj-stop{position:relative;display:flex;flex-direction:column;align-items:stretch;text-align:left;gap:6px;padding:10px;min-width:0;min-height:111px;border:1px solid #dbe5e7;border-radius:11px;background:#f8faf9;color:#173e51;cursor:pointer;transition:background .15s,border-color .15s}#view-lesson .lj-stop:not(:nth-child(5n)):after{content:'';position:absolute;right:-11px;top:23px;width:10px;border-top:2px dotted #9cb6bc;pointer-events:none}#view-lesson .lj-stop:hover{border-color:#729da5;background:#edf5f5}#view-lesson .lj-stop[data-state=done]{background:#f0f7f2;border-color:#c5dbcd}#view-lesson .lj-stop[data-state=underway]{background:#fcf8ef;border-color:#e9d9b8}#view-lesson .lj-stop[aria-current=step]{background:#24586b;border-color:#24586b;color:#fff;box-shadow:0 3px 9px #173e5125}#view-lesson .lj-stop:focus-visible,#view-lesson .lj-back:focus-visible{outline:3px solid #b79a60;outline-offset:2px}#view-lesson .lj-stop-top{display:flex;justify-content:space-between;align-items:center;gap:5px}#view-lesson .lj-stop-num{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#e4edef;font-size:12px;font-weight:850;color:#4d7180}#view-lesson .lj-stop[data-state=done] .lj-stop-num{background:#d7eadc;color:#39705e}#view-lesson .lj-stop[data-state=underway] .lj-stop-num{background:#f0e2c6;color:#846535}#view-lesson .lj-stop[aria-current=step] .lj-stop-num{background:#f2d9a8;color:#173e51}#view-lesson .lj-unit-code{font-size:11px;letter-spacing:.06em;font-weight:800;color:#66838e}#view-lesson .lj-stop strong{font-size:14px;line-height:1.3;overflow-wrap:anywhere;font-weight:800}#view-lesson .lj-status{font-size:11px;line-height:1.3;color:#607c87;margin-top:auto}#view-lesson .lj-stop[data-state=done] .lj-status{color:#39705e}#view-lesson .lj-stop[data-state=underway] .lj-status{color:#806433}#view-lesson .lj-stop[aria-current=step] .lj-status,#view-lesson .lj-stop[aria-current=step] .lj-unit-code{color:#e1ecec}#view-lesson .lj-route-footer{display:flex;align-items:center;gap:9px;margin-top:14px;font-size:10px;letter-spacing:.1em;color:#68848d}#view-lesson .lj-route-footer b{color:#315e6e}#view-lesson .lj-dotted{flex:1;border-top:2px dashed #b9cdd0}#view-lesson .lj-lesson-card{min-width:0;border:1px solid #dce7e8;border-radius:18px;overflow:hidden;box-shadow:0 5px 18px #173e510b}#view-lesson .lj-banner{position:relative;height:220px;overflow:hidden;background:linear-gradient(115deg,#173e51,#6c9ba3)}#view-lesson .lj-banner>img{width:100%;height:100%;object-fit:cover}#view-lesson .lj-banner>div{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:end;background:linear-gradient(0deg,#102e40ed,#173e5120 80%);padding:20px;color:white}#view-lesson .lj-banner h2{font-size:clamp(23px,3vw,32px);font-weight:850;line-height:1.2;margin:6px 0}#view-lesson .lj-banner p{font-size:14px;line-height:1.5;color:#e2eeee}#view-lesson .lj-unit-progress{background:#f3f8f6;border-color:#dce7e8}#view-lesson #unit-sub-progress-bar{background:#719b83}#view-lesson .sub-tab.active{background:#e1efec;color:#24586b;border-bottom-color:#527f70}#view-lesson .sub-tab{min-height:49px;line-height:1.4}
+@media(max-width:800px){#view-lesson .lj-heading{align-items:stretch;flex-direction:column;gap:12px}#view-lesson .lj-total{max-width:none}#view-lesson .lj-stops{grid-template-columns:repeat(2,minmax(0,1fr))}#view-lesson .lj-stop:not(:nth-child(5n)):after{display:none}#view-lesson .lj-stop:nth-child(odd):after{display:block;content:'';position:absolute;right:-11px;top:23px;width:10px;border-top:2px dotted #9cb6bc}#view-lesson .lj-stop{min-height:96px}}
+@media(max-width:520px){#view-lesson .lj-header-inner{padding:13px 13px 17px}#view-lesson .lj-top{align-items:start}#view-lesson .lj-back small{display:block;margin:2px 0 0}#view-lesson .lj-passenger{font-size:11px;max-width:51%}#view-lesson .lj-main{padding:12px;gap:12px}#view-lesson .lj-route{padding:12px}#view-lesson .lj-route h2{font-size:21px}#view-lesson .lj-module-count{padding:7px;gap:5px}#view-lesson .lj-module-count svg{width:27px;height:27px}#view-lesson .lj-module-count strong{font-size:17px}#view-lesson .lj-legend{gap:7px 10px;font-size:11px}#view-lesson .lj-stop{padding:8px;min-height:95px}#view-lesson .lj-stop strong{font-size:13px}#view-lesson .lj-banner{height:195px}#view-lesson .lj-banner>div{padding:13px}#view-lesson .sub-tab{font-size:11px;padding:9px 3px}}
+@media(prefers-reduced-motion:reduce){#view-lesson .lj-stop,#view-lesson #top-overall-bar{transition:none}}
+
+#view-lesson .lj-banner{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 240'%3E%3Crect width='1000' height='240' fill='%235b8794'/%3E%3Ccircle cx='856' cy='57' r='40' fill='%23edd7a4' opacity='.9'/%3E%3Cpath d='M0 190 160 113 245 168 380 80 550 185 690 125 850 190 1000 111V240H0Z' fill='%238db1ad'/%3E%3Cpath d='M470 150Q660 15 890 133' fill='none' stroke='%23e6d9b6' stroke-width='3' stroke-dasharray='7 10'/%3E%3Cpath d='m705 65 36 9 21-29 9 2-12 32 34 13-3 7-36-6-22 21-7-3 10-22-32-17Z' fill='%23faf0d7'/%3E%3C/svg%3E");background-size:cover;background-position:center}#view-lesson .lj-banner img[hidden]{display:none!important}
+</style>
 </head>
 <body class="min-h-screen pb-16 text-slate-800">
 
@@ -58,34 +67,12 @@ body:has(#view-login:not(.hidden)){padding-bottom:0!important}
 
   <!-- VIEW 3: LESSON WORKSPACE -->
   <section id="view-lesson" class="hidden">
-    <header class="header-grad text-white px-4 py-5 rounded-b-[2.2rem] shadow-lg mb-5">
-      <div class="max-w-4xl mx-auto space-y-3">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-          <button onclick="showView('modules')" class="self-start inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-xs font-semibold border border-white/20 transition">← กลับไปเลือก Module</button>
-          <div id="lesson-student-badge" class="bg-white/15 backdrop-blur-sm px-4 py-1.5 rounded-full text-xs font-semibold border border-white/20">-</div>
-        </div>
-        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
-          <div>
-            <div class="text-[11px] uppercase tracking-wider text-sky-200">Plab-port International Terminal • M.4 Core (อ31102)</div>
-            <h1 id="lesson-module-title" class="text-2xl sm:text-3xl font-bold">Module 3: True Stories</h1>
-          </div>
-          <div class="w-full sm:w-64 space-y-1">
-            <div class="flex justify-between text-[11px] font-semibold text-sky-100">
-              <span>สถานะโดยรวม</span>
-              <span id="top-overall-text">0/30 บท (0%)</span>
-            </div>
-            <div class="w-full h-2.5 bg-white/20 rounded-full overflow-hidden">
-              <div id="top-overall-bar" class="h-full bg-emerald-400 transition-all duration-500" style="width: 0%"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </header>
-    <main class="max-w-4xl mx-auto px-4 space-y-5">
-      <div id="unit-tabs-container" class="flex flex-wrap gap-2"></div>
-      <div class="card overflow-hidden border border-sky-100">
-        <div class="relative h-44 sm:h-52 w-full overflow-hidden bg-sky-900">
-          <img id="banner-img" src="" alt="Lesson Banner" class="w-full h-full object-cover opacity-85">
+    <header class="lj-header"><div class="lj-header-inner"><div class="lj-top"><button type="button" class="lj-back" onclick="showView('modules')">← Departure Hall <small>กลับไปเลือก Module</small></button><div id="lesson-student-badge" class="lj-passenger">—</div></div><div class="lj-heading"><div><div class="lj-kicker">PLAB-PORT · M.4 CORE ENGLISH · อ31102</div><h1 id="lesson-module-title">Module 3: True Stories</h1><p>Every stop brings you closer to your destination.</p></div><div class="lj-total"><div><span>OVERALL JOURNEY</span><strong id="top-overall-text">0/30 บท (0%)</strong></div><div class="lj-track"><div id="top-overall-bar" style="width:0%"></div></div><small>ความคืบหน้าทุก Module</small></div></div></div></header>
+    <main class="lj-main">
+      <section class="lj-route" aria-labelledby="lj-route-title"><div class="lj-route-top"><div><div class="lj-eyebrow">FLIGHT ROUTE · LEARNING JOURNEY</div><h2 id="lj-route-title">Your learning route</h2><p>เลือกจุดแวะพักเพื่อเข้าสู่บทเรียน</p></div><div class="lj-module-count"><svg viewBox="0 0 48 48" width="38" height="38" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#e6eee8"/><path d="m9 28 13-3 5-13 4-2-1 14 11 5-1 3-13-1-6 7-3-1 2-8-10 2z" fill="#527e79"/></svg><div><strong id="lj-module-progress">0 / 10</strong><small>บทที่บันทึกแล้ว</small></div></div></div><div class="lj-legend"><span><i class="lj-key done">✓</i> บันทึกแล้ว</span><span><i class="lj-key underway">◐</i> เริ่มเรียนแล้ว</span><span><i class="lj-key upcoming">○</i> ยังไม่เริ่ม</span><span><i class="lj-key current">✈</i> กำลังเปิดอยู่</span></div><div id="unit-tabs-container" class="lj-stops" aria-label="เลือกบทเรียน"></div><div class="lj-route-footer"><span>DEPARTURE <b>01</b></span><span class="lj-dotted"></span><span>✈</span><span class="lj-dotted"></span><span>ARRIVAL <b>10</b></span></div></section>
+      <div class="card overflow-hidden border border-sky-100 lj-lesson-card">
+        <div class="relative h-44 sm:h-52 w-full overflow-hidden bg-sky-900 lj-banner">
+          <img id="banner-img" src="" onerror="this.hidden=true" alt="Lesson Banner" class="w-full h-full object-cover opacity-85">
           <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/20 to-transparent flex flex-col justify-end p-5 text-white">
             <div class="flex flex-wrap items-center gap-2 mb-1">
               <span id="banner-badge" class="text-[11px] font-semibold uppercase tracking-widest text-sky-300"></span>
@@ -95,7 +82,7 @@ body:has(#view-login:not(.hidden)){padding-bottom:0!important}
             <p id="banner-desc" class="text-xs sm:text-sm text-sky-100 mt-0.5"></p>
           </div>
         </div>
-        <div class="px-5 py-3 bg-sky-50/80 border-b border-sky-100 space-y-1.5">
+        <div class="px-5 py-3 bg-sky-50/80 border-b border-sky-100 space-y-1.5 lj-unit-progress">
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
             <span class="text-sky-900" id="unit-sub-progress-label">ความคืบหน้า Unit นี้: 0%</span>
             <div class="flex flex-wrap gap-1.5 text-[10px]">
@@ -356,7 +343,7 @@ body:has(#view-login:not(.hidden)){padding-bottom:0!important}
       const bar = document.getElementById('unit-sub-progress-bar'), lbl = document.getElementById('unit-sub-progress-label');
       if (bar) bar.style.width = pct + '%'; if (lbl) lbl.innerText = `ความคืบหน้า Unit ${currentUnit}: ${cnt}/4 ขั้นตอน (${pct}%)`;
       const setDot = (id, d) => { const el = document.getElementById(id); if (el) el.className = d ? 'px-2 py-0.5 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-700 font-bold' : 'px-2 py-0.5 rounded-full bg-white border border-slate-200 text-slate-400'; };
-      setDot('dot-vocab', vDone); setDot('dot-listen', lDone); setDot('dot-speak', sDone); setDot('dot-quiz', qDone);
+      setDot('dot-vocab', vDone); setDot('dot-listen', lDone); setDot('dot-speak', sDone); setDot('dot-quiz', qDone); refreshJourneyStates();
     }
     function updateStudentUI() {
       if (!currentStudent) return;
@@ -380,13 +367,37 @@ body:has(#view-login:not(.hidden)){padding-bottom:0!important}
       document.getElementById('top-overall-bar').style.width = pctAll + '%';
       renderUnitTabs(); updateUnitSubProgress();
     }
-    function renderUnitTabs() {
-      let html = '';
-      UNIT_META.filter(u => u.mod === currentModule).forEach(u => {
-        const st = getUnitStatusBadge(u.key);
-        html += `<button onclick="switchUnit('${u.key}')" id="tab-${u.key}" class="unit-tab ${u.key===currentUnit?'active':''} px-3.5 py-2 rounded-xl border border-sky-200 bg-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition"><span>${u.icon} ${u.label}</span><span class="unit-status-pill text-[10px] font-bold px-2 py-0.5 rounded-full border ${st.cls}">${st.text}</span></button>`;
+    // Route labels derive from the same existing progress records; no new API calls.
+    function journeyState(u) {
+      if (isUnitCompleted(u)) return 'done';
+      const audio = unitAudioProgress[u];
+      if ((audio && (audio.reading || audio.vocab.size)) || (unitTabVisited[u] && unitTabVisited[u].listen) || listenBestScores[u] > 0 || hasUnitSpeakPassed(u)) return 'underway';
+      return 'upcoming';
+    }
+    function refreshJourneyStates() {
+      const list = UNIT_META.filter(u => u.mod === currentModule);
+      document.getElementById('lj-module-progress').textContent = list.filter(u => isUnitCompleted(u.key)).length + ' / ' + list.length;
+      const words = {done:'✓ บันทึกแล้ว',underway:'◐ เริ่มเรียนแล้ว',upcoming:'○ ยังไม่เริ่ม'};
+      document.getElementById('banner-unit-status').textContent = words[journeyState(currentUnit)];
+      list.forEach(u => {
+        const btn=document.getElementById('tab-'+u.key); if(!btn)return;
+        const state=journeyState(u.key);btn.dataset.state=state;
+        btn.querySelector('.lj-status').textContent=(u.key===currentUnit?'✈ กำลังเปิด · ':'')+words[state];
       });
-      document.getElementById('unit-tabs-container').innerHTML = html;
+    }
+    function renderUnitTabs() {
+      const container=document.getElementById('unit-tabs-container');container.replaceChildren();
+      UNIT_META.filter(u=>u.mod===currentModule).forEach((u,i)=>{
+        const btn=document.createElement('button');btn.type='button';btn.id='tab-'+u.key;btn.className='lj-stop';
+        if(u.key===currentUnit)btn.setAttribute('aria-current','step');
+        btn.innerHTML='<span class="lj-stop-top"><span class="lj-stop-num"></span><span class="lj-unit-code"></span></span><strong></strong><span class="lj-status"></span>';
+        btn.querySelector('.lj-stop-num').textContent=String(i+1).padStart(2,'0');
+        btn.querySelector('.lj-unit-code').textContent=u.key;
+        btn.querySelector('strong').textContent=lessons[u.key].title;
+        btn.onclick=()=>{switchUnit(u.key);document.getElementById('tab-'+u.key)?.focus({preventScroll:true});};
+        container.append(btn);
+      });
+      refreshJourneyStates();
     }
 
     function speakText(text, rate = 0.88) { if ('speechSynthesis' in window) { window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; u.rate = rate; window.speechSynthesis.speak(u); } }
@@ -579,7 +590,7 @@ body:has(#view-login:not(.hidden)){padding-bottom:0!important}
       currentUnit = lessons[u] ? u : "3.1"; renderUnitTabs();
       document.getElementById('result-box').classList.add('hidden'); document.getElementById('save-msg').innerText = '';
       const l = lessons[currentUnit], st = getUnitStatusBadge(currentUnit), as = getAudioState(currentUnit);
-      document.getElementById('banner-img').src = l.banner; document.getElementById('banner-badge').innerText = l.badge; document.getElementById('banner-unit-status').innerText = st.text; document.getElementById('banner-title').innerText = `Unit ${currentUnit}: ${l.title}`; document.getElementById('banner-desc').innerText = l.desc;
+      document.getElementById('banner-img').hidden = false; document.getElementById('banner-img').src = l.banner; document.getElementById('banner-badge').innerText = l.badge; document.getElementById('banner-unit-status').innerText = st.text; document.getElementById('banner-title').innerText = `Unit ${currentUnit}: ${l.title}`; document.getElementById('banner-desc').innerText = l.desc;
       let vHtml = `<div id="vocab-audio-hint"></div><div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-sm text-amber-900 leading-relaxed">${l.tip}</div><div class="p-4 rounded-2xl bg-sky-50 border border-sky-200 space-y-2.5"><div class="flex flex-wrap items-center justify-between gap-2"><h3 class="text-sm font-bold text-sky-900">📖 บทอ่าน: ${l.readingTitle}</h3><div class="flex gap-1.5"><button id="reading-play-btn" onclick="playReadingAudio()" class="px-3 py-1 rounded-full ${as.reading?'bg-emerald-600 hover:bg-emerald-700':'bg-sky-600 hover:bg-sky-700'} text-white text-[11px] font-semibold transition">${as.reading?'✅ ฟังแล้ว (ฟังซ้ำ)':'🔊 ฟังทั้งเรื่อง'}</button><button onclick="toggleThaiTranslation()" class="px-3 py-1 rounded-full bg-white border border-sky-200 text-sky-800 text-[11px] font-semibold">แปลไทย</button></div></div><p class="text-sm text-slate-800 leading-relaxed">${l.readingEn}</p><div id="reading-th-box" class="hidden p-3 rounded-xl bg-white/80 text-xs text-slate-600 leading-relaxed border border-sky-100">${l.readingTh}</div></div><div><h3 class="text-sm font-bold text-slate-700 mb-3">🔊 กดที่การ์ดเพื่อฟังเสียงคำศัพท์ (Key Vocabulary)</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-3">`;
       l.vocab.forEach((v, i) => { const d = as.vocab.has(i); vHtml += `<div id="vcard-${currentUnit}-${i}" onclick="playVocabCard(${i})" class="vocab-card cursor-pointer p-3.5 rounded-2xl ${d?'border-2 border-emerald-400 bg-emerald-50/70':'border border-sky-100 bg-sky-50/50'} flex items-start gap-3"><div class="text-3xl leading-none bg-white p-2 rounded-xl shadow-sm">${v.icon}</div><div class="flex-1 min-w-0"><div class="flex items-center justify-between gap-1"><span class="font-bold text-sky-900 text-base">${v.word}</span><span id="vpill-${currentUnit}-${i}" class="text-[11px] ${d?'font-bold text-emerald-700 bg-emerald-100 border-emerald-300':'text-sky-600 bg-white border-sky-100'} px-2 py-0.5 rounded-full border">${d?'✅ ฟังแล้ว':'🔊 ฟัง'}</span></div><div class="text-xs font-medium text-sky-700 mb-1">${v.th}</div><div class="text-[11px] text-slate-500 leading-snug">${v.ex}</div></div></div>`; });
       document.getElementById('sub-content-vocab').innerHTML = vHtml + `</div></div><button onclick="switchSubTab('listen')" class="w-full py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold text-sm shadow transition">🎧 ไปฝึกฟังเสียงแล้วกดคำศัพท์ →</button>`;
