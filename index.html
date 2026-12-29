@@ -70,6 +70,7 @@ body:has(#view-login:not(.hidden)){padding-bottom:0!important}
 @media(max-width:650px){#sub-content-listen{padding:13px!important;gap:12px}#sub-content-listen .ls-header{padding:12px;gap:6px}#sub-content-listen .ls-header h3{font-size:22px}#sub-content-listen .ls-header svg{width:72px;height:62px}#sub-content-listen .ls-header p{font-size:12px}#sub-content-listen .ls-dashboard{padding:12px}#sub-content-listen .ls-player{padding:17px 12px}#sub-content-listen #listen-opts{grid-template-columns:1fr;gap:8px}#sub-content-listen .ls-choice{min-height:64px;padding:10px}#sub-content-listen .ls-word{font-size:17px}#sub-content-listen .ls-actions{grid-template-columns:1fr}#sub-content-listen .ls-choices-head{align-items:start;flex-direction:column;gap:2px}}
 @media(prefers-reduced-motion:reduce){#sub-content-listen *{transition:none!important}}
 </style>
+<style>.m4-voice-panel{margin:12px 18px 0;padding:12px 15px;border:1px solid #d5e5e4;background:#edf4f2;border-radius:12px;color:#173e51;font-size:14px}.m4-voice-panel summary{cursor:pointer;font-weight:800}.m4-voice-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto auto;gap:8px;align-items:end;margin-top:12px}.m4-voice-grid label{min-width:0;font-size:12px;font-weight:700}.m4-voice-grid select{display:block;width:100%;min-width:0;background:white;border:1px solid #c9dddf;border-radius:8px;padding:10px 7px;margin-top:5px;color:#173e51;font:inherit;min-height:42px}.m4-voice-grid button{background:#245b70;color:white;border-radius:8px;min-height:42px;padding:8px 12px;font-weight:700;font-size:13px}.m4-voice-grid button:last-child{background:#dce8e8;color:#245b70}.m4-voice-panel p{font-size:12px;color:#55737e;margin-top:8px;overflow-wrap:anywhere}@media(max-width:850px){.m4-voice-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}@media(max-width:480px){.m4-voice-panel{margin:10px 12px 0}.m4-voice-grid label{grid-column:1/-1}}</style>
 </head>
 <body class="min-h-screen pb-16 text-slate-800">
 
@@ -124,6 +125,7 @@ body:has(#view-login:not(.hidden)){padding-bottom:0!important}
           <button onclick="switchSubTab('speak')" id="sub-speak" class="sub-tab py-3 text-[11px] sm:text-sm font-semibold text-slate-600 transition">🎤 ฝึกพูด</button>
           <button onclick="switchSubTab('quiz')" id="sub-quiz" class="sub-tab py-3 text-[11px] sm:text-sm font-semibold text-slate-600 transition">📝 แบบทดสอบ</button>
         </div>
+        <details id="m4-voice-panel" class="m4-voice-panel"><summary><span aria-hidden="true">🎧</span> Audio settings · ตั้งค่าเสียงอ่าน</summary><div class="m4-voice-grid"><label>Voice / เสียงภาษาอังกฤษ<select id="m4-voice-choice"><option value="">Auto · เลือกเสียงที่เหมาะสม</option></select></label><label>Speed / ความเร็ว<select id="m4-voice-speed"><option value="normal">Natural pace · ปกติ</option><option value="slow">Practice pace · ช้าลง</option></select></label><button type="button" onclick="speakText('Welcome aboard! Today, we are going to learn something new. Are you ready?')">▶ Test voice · ทดลองฟัง</button><button type="button" onclick="stopLessonAudio()">■ Stop · หยุดเสียง</button></div><p id="m4-voice-note" role="status" aria-live="polite">เสียงขึ้นอยู่กับอุปกรณ์ของผู้เรียน</p></details>
         <div id="sub-content-vocab" class="p-5 sm:p-6 space-y-5"></div>
         <div id="sub-content-listen" class="hidden p-5 sm:p-6 space-y-5"></div>
         <div id="sub-content-speak" class="hidden p-5 sm:p-6 space-y-5"></div>
@@ -313,7 +315,7 @@ body:has(#view-login:not(.hidden)){padding-bottom:0!important}
 
     }
 
-    function showView(v) { cancelListenAdvance(); isQuizActive = false; ['login','modules','lesson'].forEach(x => document.getElementById('view-'+x).classList.toggle('hidden', x !== v)); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    function showView(v) { stopLessonAudio(); cancelListenAdvance(); isQuizActive = false; ['login','modules','lesson'].forEach(x => document.getElementById('view-'+x).classList.toggle('hidden', x !== v)); window.scrollTo({ top: 0, behavior: 'smooth' }); }
     function openModule(m) {
       currentModule = m;
       const list = UNIT_META.filter(u => u.mod === m);
@@ -427,11 +429,59 @@ body:has(#view-login:not(.hidden)){padding-bottom:0!important}
       refreshJourneyStates();
     }
 
-    function speakText(text, rate = 0.88) { if ('speechSynthesis' in window) { window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; u.rate = rate; window.speechSynthesis.speak(u); } }
+    // Voice preferences stay on this device; they do not change learning progress.
+    let activeSpeech = null;
+    const voiceEngine = 'speechSynthesis' in window ? window.speechSynthesis : null;
+    function englishVoices() {
+      return voiceEngine ? voiceEngine.getVoices().filter(v => /^en(?:[-_]|$)/i.test(v.lang)) : [];
+    }
+    function voiceQuality(v) {
+      const n = v.name + ' ' + v.voiceURI;
+      const quality = /natural|neural|premium|enhanced|wavenet|studio/i.test(n) ? 100 : /google/i.test(n) ? 60 : 0;
+      return quality + (/^en[-_]US$/i.test(v.lang) ? 20 : /^en[-_]GB$/i.test(v.lang) ? 10 : 0) + (v.default ? 1 : 0);
+    }
+    function refreshVoiceOptions() {
+      const select = document.getElementById('m4-voice-choice');
+      const available = englishVoices().sort((a,b) => voiceQuality(b)-voiceQuality(a));
+      const current = select.value;
+      select.replaceChildren(new Option('Auto · เลือกเสียงที่เหมาะสม', ''));
+      for (const v of available) select.append(new Option(v.name + ' (' + v.lang + ')', v.voiceURI));
+      if (available.some(v=>v.voiceURI===current)) select.value=current;
+      if (!voiceEngine) { document.getElementById('m4-voice-note').textContent='เบราว์เซอร์นี้ไม่รองรับเสียงอ่าน'; return; }
+      document.getElementById('m4-voice-note').textContent = available.length ? 'เสียงที่ใช้ได้ขึ้นอยู่กับอุปกรณ์ · ลองฟังก่อนเรียนได้' : 'กำลังรอรายการเสียงภาษาอังกฤษจากอุปกรณ์';
+    }
+    function stopLessonAudio() {
+      if (voiceEngine) voiceEngine.cancel();
+      activeSpeech=null;
+    }
+    function speakText(text, rate = 0.88) {
+      if (!voiceEngine || !text) { document.getElementById('m4-voice-note').textContent='ไม่พบระบบเสียงที่รองรับ'; return; }
+      stopLessonAudio();
+      const choices=englishVoices().sort((a,b)=>voiceQuality(b)-voiceQuality(a));
+      const requested=document.getElementById('m4-voice-choice').value;
+      const voice=choices.find(v=>v.voiceURI===requested)||choices[0];
+      const u=new SpeechSynthesisUtterance(String(text));
+      if (voice) u.voice=voice;
+      u.lang=voice ? voice.lang : 'en-US';
+      // Normal speech is near the voice's native speaking rate, without artificial pitch shifts.
+      u.rate=document.getElementById('m4-voice-speed').value==='slow' ? 0.85 : 1;
+      u.pitch=1;u.volume=1;activeSpeech=u;
+      const note=document.getElementById('m4-voice-note');
+      note.textContent='เสียงที่เลือก: '+(voice ? voice.name : 'เสียงเริ่มต้นภาษาอังกฤษ');
+      u.onerror=e=>{if(activeSpeech===u && !['canceled','interrupted'].includes(e.error)){note.textContent='เล่นเสียงไม่สำเร็จ ลองเลือกเสียงอื่นแล้วกดฟังใหม่';activeSpeech=null;}};
+      u.onend=()=>{if(activeSpeech===u)activeSpeech=null;};
+      voiceEngine.speak(u);
+    }
+    refreshVoiceOptions();
+    if(voiceEngine) voiceEngine.addEventListener('voiceschanged',refreshVoiceOptions);
+    document.getElementById('m4-voice-choice').addEventListener('change',stopLessonAudio);
+    document.getElementById('m4-voice-speed').addEventListener('change',stopLessonAudio);
+
     function toggleThaiTranslation() { const hidden=document.getElementById('reading-th-box').classList.toggle('hidden'); document.getElementById('vr-translate-btn').setAttribute('aria-expanded',String(!hidden)); }
     function shuffle(arr) { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
     function switchSubTab(tab) {
+      stopLessonAudio();
       cancelListenAdvance();
       isQuizActive = (tab === 'quiz');
       if (tab === 'quiz') { tabSwitchCount = 0; const c = document.getElementById('cheat-counter-badge'); if (c) { c.innerText = `🛡️ ระบบกันสลับแท็บทำงานอยู่ (0 ครั้ง)`; c.className = "text-xs font-semibold px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-200"; } }
