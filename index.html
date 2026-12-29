@@ -71,6 +71,9 @@ body:has(#view-login:not(.hidden)){padding-bottom:0!important}
 @media(prefers-reduced-motion:reduce){#sub-content-listen *{transition:none!important}}
 </style>
 <style>.m4-voice-panel{margin:12px 18px 0;padding:12px 15px;border:1px solid #d5e5e4;background:#edf4f2;border-radius:12px;color:#173e51;font-size:14px}.m4-voice-panel summary{cursor:pointer;font-weight:800}.m4-voice-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto auto;gap:8px;align-items:end;margin-top:12px}.m4-voice-grid label{min-width:0;font-size:12px;font-weight:700}.m4-voice-grid select{display:block;width:100%;min-width:0;background:white;border:1px solid #c9dddf;border-radius:8px;padding:10px 7px;margin-top:5px;color:#173e51;font:inherit;min-height:42px}.m4-voice-grid button{background:#245b70;color:white;border-radius:8px;min-height:42px;padding:8px 12px;font-weight:700;font-size:13px}.m4-voice-grid button:last-child{background:#dce8e8;color:#245b70}.m4-voice-panel p{font-size:12px;color:#55737e;margin-top:8px;overflow-wrap:anywhere}@media(max-width:850px){.m4-voice-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}@media(max-width:480px){.m4-voice-panel{margin:10px 12px 0}.m4-voice-grid label{grid-column:1/-1}}</style>
+<style>
+#sub-content-speak .sp-header{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:22px 24px;border-radius:17px;background:#173e51;color:#fff;overflow:hidden}#sub-content-speak .sp-header h3{font-size:clamp(23px,3vw,35px);line-height:1.2;font-weight:850;margin:6px 0}#sub-content-speak .sp-header p{font-size:14px;color:#e0eeed;margin:0;line-height:1.6}#sub-content-speak .sp-kicker{font-size:11px;letter-spacing:.11em;font-weight:800;color:#f2d7a1}#sub-content-speak .sp-art{width:145px;flex:none;max-width:28%}#sub-content-speak .sp-dashboard{border:1px solid #dce7e6;border-radius:15px;background:#f2f7f6;padding:16px;display:grid;gap:10px}#sub-content-speak .sp-dash-top{display:flex;align-items:center;justify-content:space-between;gap:10px}#sub-content-speak .sp-dash-top strong{font-size:17px;color:#173e51}#sub-content-speak .sp-dash-top p,#sub-content-speak .sp-note{font-size:13px;color:#607d86;line-height:1.6;margin:0}#sub-content-speak .sp-average{font-size:30px;line-height:1;font-weight:900;color:#24586b;white-space:nowrap}#sub-content-speak .sp-meter{height:11px;background:#dce9e5;border-radius:20px;overflow:hidden}#sub-content-speak #speak-progress-bar{height:100%;background:#79a893;transition:width .2s}#sub-content-speak #speak-master-badge{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;color:#38705e}#sub-content-speak #speak-master-badge.hidden{display:none}#sub-content-speak .sp-btn{border-radius:10px;padding:10px 14px;min-height:44px;font-size:14px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}#sub-content-speak .sp-btn:disabled{opacity:.55;cursor:not-allowed}#sub-content-speak .sp-btn:focus-visible{outline:3px solid #c6ab76;outline-offset:2px}#sub-content-speak .sp-primary{background:#24586b;color:#fff}#sub-content-speak .sp-secondary{background:#e7f0f1;color:#285568;border:1px solid #d2e4e7}#sub-content-speak .sp-mic{background:#24586b;color:white;flex:1}#sub-content-speak .sp-mic[data-live=true]{background:#975e52}#sub-content-speak .sp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#sub-content-speak .sp-card{display:grid;align-content:start;gap:12px;background:#fff;border:1px solid #dbe7e8;border-radius:15px;padding:15px;min-width:0}#sub-content-speak .sp-card[data-passed=true]{border-color:#a9cbb8;background:#f4f9f5}#sub-content-speak .sp-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}#sub-content-speak .sp-num{font-size:11px;letter-spacing:.07em;font-weight:800;color:#5d7c87}#sub-content-speak .sp-label{display:block;font-size:15px;font-weight:800;color:#173e51;overflow-wrap:anywhere}#sub-content-speak .sp-badge{font-size:11px;font-weight:800;color:#617b84;background:#edf2f3;border-radius:8px;padding:5px 8px;white-space:nowrap}#sub-content-speak .sp-card[data-passed=true] .sp-badge{color:#356a56;background:#dceee3}#sub-content-speak .sp-quote{background:#fbf6eb;border:1px solid #eee3cd;border-radius:11px;padding:14px 12px;font-size:clamp(18px,2vw,23px);font-weight:750;line-height:1.45;color:#173e51;overflow-wrap:anywhere}#sub-content-speak .sp-attempts{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:#607d86}#sub-content-speak .sp-dots{display:flex;gap:5px}#sub-content-speak .sp-dots span{width:18px;height:8px;border-radius:6px;background:#dce7e8}#sub-content-speak .sp-dots span.used{background:#c5a66c}#sub-content-speak .sp-actions{display:flex;gap:8px;flex-wrap:wrap}#sub-content-speak .sp-result{min-height:23px;font-size:13px;color:#4c6f7b;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}#sub-content-speak .sp-rec{border:1px solid #dce6e4;background:#edf4ef;border-radius:15px;padding:16px;display:grid;gap:10px}#sub-content-speak .sp-rec h3{font-size:19px;color:#173e51;font-weight:800}#sub-content-speak .sp-rec audio{width:100%;min-height:48px}#sub-content-speak .sp-next{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px dashed #d5e1e2;padding-top:12px;color:#173e51;font-weight:800}#sub-content-speak .sp-rec-status{font-size:13px;color:#526f78}#sub-content-speak .sp-audio-link{font-size:13px;font-weight:800;color:#24586b;text-decoration:underline;background:none;border:0;text-align:left;justify-self:start}@media(max-width:720px){#sub-content-speak .sp-grid{grid-template-columns:1fr}#sub-content-speak .sp-header{padding:16px}#sub-content-speak .sp-art{max-width:25%}#sub-content-speak .sp-next{align-items:stretch;flex-direction:column}#sub-content-speak .sp-card{padding:12px}#sub-content-speak .sp-btn{font-size:13px;padding:9px 11px}}
+</style>
 </head>
 <body class="min-h-screen pb-16 text-slate-800">
 
@@ -261,6 +264,7 @@ body:has(#view-login:not(.hidden)){padding-bottom:0!important}
     function saveLocalSubProgress() {
       if (!currentStudent) return;
       const payload = buildSubProgressPayload();
+      const syncStudentId=currentStudent.id;
       const key = `plabport_sub_${currentStudent.id}`;
       try { localStorage.setItem(key, JSON.stringify(payload)); } catch (e) {}
 
@@ -272,7 +276,7 @@ body:has(#view-login:not(.hidden)){padding-bottom:0!important}
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({
             action: 'saveSubProgress',
-            studentId: currentStudent.id,
+            studentId: syncStudentId,
             subData: payload
           })
         }).catch(() => {});
@@ -315,7 +319,7 @@ body:has(#view-login:not(.hidden)){padding-bottom:0!important}
 
     }
 
-    function showView(v) { stopLessonAudio(); cancelListenAdvance(); isQuizActive = false; ['login','modules','lesson'].forEach(x => document.getElementById('view-'+x).classList.toggle('hidden', x !== v)); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    function showView(v) { studioLeave(); stopLessonAudio(); cancelListenAdvance(); isQuizActive = false; ['login','modules','lesson'].forEach(x => document.getElementById('view-'+x).classList.toggle('hidden', x !== v)); window.scrollTo({ top: 0, behavior: 'smooth' }); }
     function openModule(m) {
       currentModule = m;
       const list = UNIT_META.filter(u => u.mod === m);
@@ -440,13 +444,20 @@ body:has(#view-login:not(.hidden)){padding-bottom:0!important}
       const quality = /natural|neural|premium|enhanced|wavenet|studio/i.test(n) ? 100 : /google/i.test(n) ? 60 : 0;
       return quality + (/^en[-_]US$/i.test(v.lang) ? 20 : /^en[-_]GB$/i.test(v.lang) ? 10 : 0) + (v.default ? 1 : 0);
     }
+    let mixedVoiceTurn = 0;
+    function voiceGroup(v) {
+      const name=String(v.name||'');
+      if (/\b(male|david|guy|ryan|daniel|alex|fred|george|mark|james|brian|eric|roger|andrew|christopher|thomas|aaron|arthur)\b/i.test(name)) return 'male';
+      if (/\b(female|ava|aria|jenny|samantha|zira|susan|serena|libby|emma|michelle|sonia|karen|moira|victoria|allison|olivia|ana|jane)\b/i.test(name)) return 'female';
+      return '';
+    }
     function refreshVoiceOptions() {
       const select = document.getElementById('m4-voice-choice');
       const available = englishVoices().sort((a,b) => voiceQuality(b)-voiceQuality(a));
       const current = select.value;
-      select.replaceChildren(new Option('Auto · เลือกเสียงที่เหมาะสม', ''));
+      select.replaceChildren(new Option('Auto · เลือกเสียงที่เหมาะสม', ''),new Option('Mixed · สลับเสียงชาย–หญิงเมื่อมี', 'mixed'),new Option('Male · เสียงชายเมื่อมี', 'male'),new Option('Female · เสียงหญิงเมื่อมี', 'female'));
       for (const v of available) select.append(new Option(v.name + ' (' + v.lang + ')', v.voiceURI));
-      if (available.some(v=>v.voiceURI===current)) select.value=current;
+      if (['mixed','male','female',''].includes(current)||available.some(v=>v.voiceURI===current)) select.value=current;
       if (!voiceEngine) { document.getElementById('m4-voice-note').textContent='เบราว์เซอร์นี้ไม่รองรับเสียงอ่าน'; return; }
       document.getElementById('m4-voice-note').textContent = available.length ? 'เสียงที่ใช้ได้ขึ้นอยู่กับอุปกรณ์ · ลองฟังก่อนเรียนได้' : 'กำลังรอรายการเสียงภาษาอังกฤษจากอุปกรณ์';
     }
@@ -455,11 +466,14 @@ body:has(#view-login:not(.hidden)){padding-bottom:0!important}
       activeSpeech=null;
     }
     function speakText(text, rate = 0.88) {
+      if(studioRecognition||studioRecordPending||studioRecordStream)return;
       if (!voiceEngine || !text) { document.getElementById('m4-voice-note').textContent='ไม่พบระบบเสียงที่รองรับ'; return; }
       stopLessonAudio();
       const choices=englishVoices().sort((a,b)=>voiceQuality(b)-voiceQuality(a));
       const requested=document.getElementById('m4-voice-choice').value;
-      const voice=choices.find(v=>v.voiceURI===requested)||choices[0];
+      const group=requested==='mixed' ? (mixedVoiceTurn++%2===0?'female':'male') : requested;
+      const preferred=['male','female'].includes(group)?choices.find(v=>voiceGroup(v)===group):null;
+      const voice=choices.find(v=>v.voiceURI===requested)||preferred||choices[0];
       const u=new SpeechSynthesisUtterance(String(text));
       if (voice) u.voice=voice;
       u.lang=voice ? voice.lang : 'en-US';
@@ -467,7 +481,7 @@ body:has(#view-login:not(.hidden)){padding-bottom:0!important}
       u.rate=document.getElementById('m4-voice-speed').value==='slow' ? 0.85 : 1;
       u.pitch=1;u.volume=1;activeSpeech=u;
       const note=document.getElementById('m4-voice-note');
-      note.textContent='เสียงที่เลือก: '+(voice ? voice.name : 'เสียงเริ่มต้นภาษาอังกฤษ');
+      note.textContent='เสียงที่เลือก: '+(voice ? voice.name : 'เสียงเริ่มต้นภาษาอังกฤษ')+(['male','female'].includes(group)&&!preferred?' · ไม่พบเสียงประเภทที่เลือก จึงใช้เสียงที่มี':'');
       u.onerror=e=>{if(activeSpeech===u && !['canceled','interrupted'].includes(e.error)){note.textContent='เล่นเสียงไม่สำเร็จ ลองเลือกเสียงอื่นแล้วกดฟังใหม่';activeSpeech=null;}};
       u.onend=()=>{if(activeSpeech===u)activeSpeech=null;};
       voiceEngine.speak(u);
@@ -481,7 +495,7 @@ body:has(#view-login:not(.hidden)){padding-bottom:0!important}
     function shuffle(arr) { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
     function switchSubTab(tab) {
-      stopLessonAudio();
+      studioLeave(); stopLessonAudio();
       cancelListenAdvance();
       isQuizActive = (tab === 'quiz');
       if (tab === 'quiz') { tabSwitchCount = 0; const c = document.getElementById('cheat-counter-badge'); if (c) { c.innerText = `🛡️ ระบบกันสลับแท็บทำงานอยู่ (0 ครั้ง)`; c.className = "text-xs font-semibold px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-200"; } }
@@ -551,7 +565,7 @@ body:has(#view-login:not(.hidden)){padding-bottom:0!important}
       const items = lessons[currentUnit].speaking || [], total = items.length;
       const avgPct = getSpeakAveragePct(currentUnit);
       const bar = document.getElementById('speak-progress-bar'), lbl = document.getElementById('speak-progress-text'), badge = document.getElementById('speak-master-badge');
-      if (bar) bar.style.width = avgPct + '%';
+      if (bar) {bar.style.width=avgPct+'%';bar.parentElement.setAttribute('aria-valuenow',String(avgPct));} const average=document.getElementById('sp-average');if(average)average.textContent=avgPct+'%';
       if (lbl) lbl.innerText = `คะแนนพูดเฉลี่ย: ${avgPct}% (จาก ${total} ประโยค)`;
       if (badge) {
         const hasAnyAttempt = items.some((_, i) => (speakAttempts[currentUnit + '_' + i] || 0) > 0);
@@ -560,129 +574,50 @@ body:has(#view-login:not(.hidden)){padding-bottom:0!important}
     }
 
     async function submitSpeakProgress() {
-      if (!currentStudent) return;
-      const avgPct = getSpeakAveragePct(currentUnit);
-      const scoreStr = `พูดเฉลี่ย ${avgPct}%`, lid = lessons[currentUnit].id + '-SPEAK';
-      try {
-        const response = await fetch(API_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'saveProgress', studentId: currentStudent.id, studentName: currentStudent.name, className: currentStudent.className, lessonId: lid, scoreText: scoreStr })
-        });
-        const res = await response.json();
-        if (!res.ok) { alert(res.message); return; }
-        studentProgress[lid] = "Completed (" + scoreStr + ")"; updateStudentUI(); alert(res.message);
-      } catch (err) { alert('บันทึกไม่สำเร็จ: ' + err.message); }
+      if(!currentStudent)return;const student=currentStudent,unit=currentUnit,gen=studioGeneration;
+      const btn=document.querySelector('#speak-master-badge button'), msg=document.getElementById('sp-save-message');if(!btn||btn.disabled)return;
+      const scoreStr=`พูดเฉลี่ย ${getSpeakAveragePct(unit)}%`, lid=lessons[unit].id+'-SPEAK';btn.disabled=true;msg.textContent='กำลังบันทึก…';
+      const active=()=>currentStudent===student&&currentUnit===unit&&studioGeneration===gen;
+      try{const response=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'saveProgress',studentId:student.id,studentName:student.name,className:student.className,lessonId:lid,scoreText:scoreStr})});const res=await response.json();if(!res.ok)throw new Error('not confirmed');if(currentStudent===student){studentProgress[lid]='Completed ('+scoreStr+')';updateStudentUI();}if(active())msg.textContent='บันทึกคะแนนฝึกพูดสำเร็จ';}
+      catch{if(active())msg.textContent='ยังยืนยันการบันทึกไม่ได้ กรุณาตรวจสอบความคืบหน้าก่อนกดบันทึกซ้ำ';}finally{if(active())btn.disabled=false;}
     }
 
-    function renderSpeakTab() {
-      const l = lessons[currentUnit], items = l.speaking || [];
-      let html = `<div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-100 space-y-2.5">
-        <div class="text-sm font-bold text-indigo-900">🎤 ${l.speakTitle || 'ฝึกพูดออกเสียง'}</div>
-        <div class="flex items-center justify-between text-xs font-semibold text-indigo-800">
-          <span>🎯 พูดได้สูงสุด 3 รอบ / ประโยค (คิด % ที่ดีที่สุด)</span>
-          <span id="speak-progress-text">คะแนนพูดเฉลี่ย: 0%</span>
-        </div>
-        <div class="w-full h-3 bg-white rounded-full overflow-hidden border border-indigo-100">
-          <div id="speak-progress-bar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
-        </div>
-        <div id="speak-master-badge" class="hidden pt-1 flex flex-wrap items-center justify-between gap-2">
-          <span class="text-xs font-bold text-emerald-700">📌 พร้อมบันทึกคะแนนพูดเฉลี่ยแล้ว</span>
-          <button onclick="submitSpeakProgress()" class="px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow">STAMP คะแนนฝึกพูด</button>
-        </div>
-      </div><div class="space-y-4">`;
-      items.forEach((it, i) => {
-        const s = it.text.replace(/'/g, "\\'"), k = currentUnit + '_' + i;
-        const best = speakStatus[k] || 0, used = speakAttempts[k] || 0, left = Math.max(0, 3 - used), locked = left <= 0;
-        html += `<div class="p-4 rounded-2xl bg-white border ${best >= 80 ? 'border-emerald-400' : 'border-slate-200'} shadow-sm space-y-3" id="speak-card-${i}">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-sky-100 text-sky-800">${i+1}. ${it.label}</span>
-            <span id="speak-badge-${i}" class="text-[11px] font-bold px-2 py-0.5 rounded-full ${best > 0 ? (best >= 80 ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700') : 'bg-slate-100 text-slate-500'}">${best > 0 ? `ดีที่สุด ${best}% (${used}/3 รอบ)` : `รอฝึกพูด (0/3 รอบ)`}</span>
-          </div>
-          <div class="text-lg font-bold text-slate-800">"${it.text}"</div>
-          <div class="text-[11px] text-slate-500">คำแนะนำ: ${it.note}</div>
-          <div class="flex flex-wrap gap-2">
-            <button onclick="speakText('${s}', 0.85)" class="px-4 py-2 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-800 text-xs font-semibold transition">🔊 ฟังต้นแบบ</button>
-            <button id="mic-btn-${i}" onclick="startSpeechCheck(${i}, '${s}')" ${locked ? 'disabled' : ''} class="px-4 py-2 rounded-xl ${locked ? 'bg-slate-300 text-slate-500 cursor-not-allowed' : 'bg-rose-600 hover:bg-rose-700 text-white'} text-xs font-semibold transition">${locked ? '🔒 ครบ 3 รอบแล้ว' : `🎤 พูดตาม (เหลือ ${left} รอบ)`}</button>
-          </div>
-          <div id="speak-res-${i}" class="text-xs text-slate-600 min-h-[20px]"></div>
-        </div>`;
-      });
-      document.getElementById('sub-content-speak').innerHTML = html + `</div>
-        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
-          <div class="text-sm font-bold text-slate-700">🔴 อัดเสียงฟังเทียบตัวเอง (ไม่เปลืองพื้นที่ Drive)</div>
-          <div class="flex flex-wrap gap-2">
-            <button id="rec-start" onclick="startSelfRecord()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold">● เริ่มอัดเสียง</button>
-            <button id="rec-stop" onclick="stopSelfRecord()" disabled class="px-4 py-2 rounded-xl bg-slate-300 text-slate-600 text-xs font-semibold">■ หยุดอัด</button>
-          </div>
-          <audio id="self-audio" controls class="w-full hidden h-10"></audio>
-        </div>
-        <button onclick="switchSubTab('quiz')" class="w-full py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold text-sm shadow transition">พร้อมแล้ว! ไปทำแบบทดสอบ →</button>`;
-      updateSpeakProgressBar();
+    let studioRecognition=null, studioGeneration=0, studioRecordStream=null, studioRecordURL=null, studioRecordPending=false;
+    const studioEsc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    function studioOpenAudio(){const p=document.getElementById('m4-voice-panel');p.open=true;p.scrollIntoView({behavior:'smooth',block:'center'});}
+    function studioPlay(i){if(studioRecognition||studioRecordPending||studioRecordStream)return;const it=lessons[currentUnit].speaking[i];if(it)speakText(it.text);}
+    function studioSetControls(){const busy=!!studioRecognition||studioRecordPending||!!studioRecordStream;document.querySelectorAll('#sub-content-speak [data-sp-mic]').forEach(b=>{const i=Number(b.dataset.spMic),left=Math.max(0,3-(speakAttempts[currentUnit+'_'+i]||0));b.disabled=busy||left===0;b.textContent=left?'🎙 พูดตาม · เหลือ '+left+' รอบ':'ครบ 3 รอบแล้ว';b.dataset.live='false';});document.querySelectorAll('#sub-content-speak [data-sp-play]').forEach(b=>b.disabled=busy);const a=document.getElementById('rec-start'),b=document.getElementById('rec-stop');if(a)a.disabled=busy;if(b)b.disabled=!(studioRecordStream&&mediaRecorder&&mediaRecorder.state==='recording');}
+    function studioRefreshCard(i){const k=currentUnit+'_'+i,used=speakAttempts[k]||0,best=speakStatus[k]||0;const card=document.getElementById('speak-card-'+i),badge=document.getElementById('speak-badge-'+i);if(!card||!badge)return;card.dataset.passed=String(best>=80);badge.textContent=used?'ดีที่สุด '+best+'%':'ยังไม่เริ่ม';card.querySelectorAll('.sp-dots span').forEach((el,j)=>el.classList.toggle('used',j<used));card.querySelector('.sp-round-count').textContent=used+' / 3 รอบ';}
+    function studioLeave(){++studioGeneration;const r=studioRecognition;studioRecognition=null;if(r)try{r.abort();}catch{};const rec=mediaRecorder;mediaRecorder=null;if(rec&&rec.state!=='inactive')try{rec.stop();}catch{};if(studioRecordStream)studioRecordStream.getTracks().forEach(t=>t.stop());studioRecordStream=null;studioRecordPending=false;const a=document.getElementById('self-audio');if(a){a.pause();a.removeAttribute('src');a.classList.add('hidden');}if(studioRecordURL){URL.revokeObjectURL(studioRecordURL);studioRecordURL=null;}}
+    function renderSpeakTab(){
+      const l=lessons[currentUnit],items=l.speaking||[];
+      let html=`<header class="sp-header"><div><div class="sp-kicker">CABIN ANNOUNCEMENT STUDIO · UNIT ${currentUnit}</div><h3>Speaking Station</h3><p>ฟังต้นแบบ ลองพูด แล้วฟังเสียงของตัวเอง</p></div><svg viewBox="0 0 144 112" class="sp-art" aria-hidden="true"><g stroke="#b5d4d4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><rect x="34" y="8" width="76" height="82" rx="13" fill="#29586a"/><rect x="58" y="15" width="28" height="54" rx="14" fill="#e9cc94" stroke="#f7e7c6"/><path d="M63 29h18m-18 8h18m-18 8h18" stroke="#8e7650"/><path d="M50 47v9a22 22 0 0 0 44 0v-9M72 78v15m-17 0h34" fill="none" stroke="#f7e7c6" stroke-width="3"/><path d="M10 41v-7a18 18 0 0 1 36 0v7" fill="none" stroke-width="4"/><rect x="5" y="37" width="12" height="21" rx="5" fill="#a4c6bb"/><rect x="39" y="37" width="12" height="21" rx="5" fill="#a4c6bb"/><path d="M114 28v12m7-6h-14m16 33v9m-4-4h8" stroke="#f0d7a3"/></g></svg></header><div class="sp-dashboard"><div class="sp-dash-top"><div><strong>${studioEsc(l.speakTitle||'Speaking practice')}</strong><p>ฝึกได้ 3 รอบต่อประโยค · ใช้คะแนนสูงสุด</p></div><span id="sp-average" class="sp-average">0%</span></div><div class="sp-meter" role="progressbar" aria-label="คะแนนพูดเฉลี่ย" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="speak-progress-bar" style="width:0%"></div></div><p id="speak-progress-text" class="sp-note"></p><p class="sp-note">คะแนนนี้วัดคำที่ระบบรู้จำเสียงตรวจพบตรงกับประโยคต้นแบบ ไม่ใช่การประเมินสำเนียงหรือการออกเสียงโดยตรง</p><button class="sp-audio-link" type="button" onclick="studioOpenAudio()">🎧 เปลี่ยนเสียงต้นแบบ · Audio settings</button><div id="speak-master-badge" class="hidden"><span>พร้อมบันทึกคะแนนฝึกพูด</span><button class="sp-btn sp-primary" type="button" onclick="submitSpeakProgress()">STAMP คะแนนฝึกพูด</button></div><p id="sp-save-message" class="sp-note" role="status"></p></div><div class="sp-grid">`;
+      items.forEach((it,i)=>{html+=`<article class="sp-card" id="speak-card-${i}" data-passed="false"><div class="sp-card-head"><div><div class="sp-num">ANNOUNCEMENT ${String(i+1).padStart(2,'0')}</div><span class="sp-label">${studioEsc(it.label)}</span></div><span class="sp-badge" id="speak-badge-${i}">ยังไม่เริ่ม</span></div><div class="sp-quote" lang="en">“${studioEsc(it.text)}”</div><p class="sp-note">คำแนะนำ: ${studioEsc(it.note)}</p><div class="sp-attempts"><span class="sp-dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="sp-round-count">0 / 3 รอบ</span></div><div class="sp-actions"><button type="button" data-sp-play="${i}" class="sp-btn sp-secondary" onclick="studioPlay(${i})">♪ ฟังต้นแบบ</button><button type="button" data-sp-mic="${i}" id="mic-btn-${i}" class="sp-btn sp-mic" onclick="startSpeechCheck(${i})">🎙 พูดตาม</button></div><div id="speak-res-${i}" class="sp-result" role="status"></div></article>`;});
+      document.getElementById('sub-content-speak').innerHTML=html+`</div><section class="sp-rec"><div><div class="sp-num">PRIVATE RECORDING CORNER</div><h3>Listen to yourself</h3><p class="sp-note">อัดเสียงเพื่อฟังเทียบด้วยตนเอง ไม่หักสิทธิ์ 3 รอบและไม่อัปโหลดไฟล์เสียงไปยัง Drive</p></div><div class="sp-actions"><button type="button" id="rec-start" class="sp-btn sp-primary" onclick="startSelfRecord()">● เริ่มอัดเสียง</button><button type="button" id="rec-stop" class="sp-btn sp-secondary" onclick="stopSelfRecord()" disabled>■ หยุดอัด</button></div><p id="sp-rec-status" class="sp-rec-status" role="status">เสียงจะอยู่ชั่วคราวในหน้านี้เท่านั้น</p><audio id="self-audio" controls class="hidden"></audio></section><div class="sp-next"><span>Next stop: Flight Challenge</span><button type="button" class="sp-btn sp-primary" onclick="switchSubTab('quiz')">ไปทำแบบทดสอบ →</button></div>`;
+      items.forEach((_,i)=>studioRefreshCard(i));studioSetControls();updateSpeakProgressBar();
     }
-
-    function startSpeechCheck(idx, targetText) {
-      const k = currentUnit + '_' + idx;
-      const used = speakAttempts[k] || 0;
-      if (used >= 3) { alert('ใช้สิทธิ์พูดครบ 3 รอบสำหรับประโยคนี้แล้วค่ะ'); return; }
-
-      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      const resEl = document.getElementById('speak-res-' + idx), btn = document.getElementById('mic-btn-' + idx), card = document.getElementById('speak-card-' + idx), badge = document.getElementById('speak-badge-' + idx);
-      if (!SR) { resEl.innerHTML = `<span class="text-amber-700">เบราว์เซอร์นี้ไม่รองรับการตรวจเสียงอัตโนมัติ แนะนำให้เปิดบน Google Chrome ค่ะ</span>`; return; }
-
-      const r = new SR(); r.lang = 'en-US'; r.interimResults = false;
-      btn.classList.add('pulse-mic'); btn.innerText = 'กำลังฟัง...'; resEl.innerText = 'พูดได้เลยค่ะ...';
-      r.onresult = e => {
-        speakAttempts[k] = (speakAttempts[k] || 0) + 1;
-        const newUsed = speakAttempts[k], left = Math.max(0, 3 - newUsed);
-        const sp = e.results[0][0].transcript, cl = s => s.toLowerCase().replace(/[^a-z0-9\s]/g,'').trim().split(/\s+/).filter(Boolean);
-        const tw = cl(targetText), sw = cl(sp), pct = Math.round((tw.filter(w => sw.includes(w)).length / tw.length) * 100);
-        if (!speakStatus[k] || pct > speakStatus[k]) speakStatus[k] = pct;
-        const best = speakStatus[k];
-        saveLocalSubProgress();
-
-        if (best >= 80) {
-          card.classList.replace('border-slate-200','border-emerald-400');
-          badge.className = "text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700";
-        } else {
-          badge.className = "text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-700";
-        }
-        badge.innerText = `ดีที่สุด ${best}% (${newUsed}/3 รอบ)`;
-        resEl.innerHTML = `รอบที่ ${newUsed}/3 คุณพูดว่า: <b>"${sp}"</b> — รอบนี้ได้ <b>${pct}%</b> (สูงสุด ${best}%)`;
-
-        if (left <= 0) {
-          btn.disabled = true;
-          btn.className = "px-4 py-2 rounded-xl bg-slate-300 text-slate-500 cursor-not-allowed text-xs font-semibold transition";
-          btn.innerText = '🔒 ครบ 3 รอบแล้ว';
-        } else {
-          btn.innerText = `🎤 พูดตาม (เหลือ ${left} รอบ)`;
-        }
-        updateSpeakProgressBar();
-        updateUnitSubProgress();
-      };
-      r.onerror = (e) => {
-        resEl.innerHTML = `<span class="text-rose-600">Error: ${e.error} (รอบนี้ไม่ถูกหักสิทธิ์ค่ะ ลองกดใหม่นะคะ)</span>`;
-      };
-      r.onend = () => {
-        btn.classList.remove('pulse-mic');
-        const leftNow = Math.max(0, 3 - (speakAttempts[k] || 0));
-        if (leftNow > 0) btn.innerText = `🎤 พูดตาม (เหลือ ${leftNow} รอบ)`;
-      };
-      r.start();
+    function startSpeechCheck(idx){
+      const unit=currentUnit, k=unit+'_'+idx, it=lessons[unit].speaking[idx],resEl=document.getElementById('speak-res-'+idx),btn=document.getElementById('mic-btn-'+idx);
+      if(!it||!resEl||studioRecognition||studioRecordPending||studioRecordStream||(speakAttempts[k]||0)>=3)return;
+      const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+      if(!SR){resEl.textContent='เบราว์เซอร์นี้ไม่รองรับการรู้จำเสียง ลองใช้ Chrome หรือ Edge ที่รองรับ';return;}
+      stopLessonAudio(); const gen=studioGeneration,r=new SR();studioRecognition=r;r.lang='en-US';r.interimResults=false;r.continuous=false;let counted=false;studioSetControls();btn.dataset.live='true';btn.textContent='กำลังฟัง…';resEl.textContent='พูดประโยคต้นแบบได้เลย';
+      const active=()=>gen===studioGeneration&&studioRecognition===r&&currentUnit===unit;
+      r.onresult=e=>{if(!active()||counted)return;counted=true;const sp=String(e.results[0][0].transcript||'');const cl=s=>s.toLowerCase().replace(/[^a-z0-9\s]/g,'').trim().split(/\s+/).filter(Boolean);const tw=cl(it.text),sw=cl(sp),pct=tw.length?Math.round(tw.filter(w=>sw.includes(w)).length/tw.length*100):0;speakAttempts[k]=(speakAttempts[k]||0)+1;speakStatus[k]=Math.max(speakStatus[k]||0,pct);saveLocalSubProgress();studioRefreshCard(idx);resEl.textContent='รอบที่ '+speakAttempts[k]+'/3 · ระบบได้ยิน: “'+sp+'”\nรอบนี้ '+pct+'% · ดีที่สุด '+speakStatus[k]+'%';updateSpeakProgressBar();updateUnitSubProgress();};
+      r.onerror=e=>{if(active()&&!counted)resEl.textContent='ตรวจเสียงไม่สำเร็จ ('+e.error+') · ไม่หักสิทธิ์รอบนี้';};
+      r.onend=()=>{if(!active())return;studioRecognition=null;if(!counted&&resEl.textContent==='พูดประโยคต้นแบบได้เลย')resEl.textContent='ไม่พบคำพูด ลองใหม่ได้โดยไม่หักสิทธิ์';studioSetControls();};
+      try{r.start();}catch{studioRecognition=null;resEl.textContent='เริ่มไมโครโฟนไม่ได้ กรุณาลองใหม่';studioSetControls();}
     }
-
-    async function startSelfRecord() {
-      try {
-        const stream = await navigator.mediaDevices.getUserMedia({ audio: true }); audioChunks = []; mediaRecorder = new MediaRecorder(stream);
-        mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
-        mediaRecorder.onstop = () => { const a = document.getElementById('self-audio'); a.src = URL.createObjectURL(new Blob(audioChunks, { type: 'audio/webm' })); a.classList.remove('hidden'); };
-        mediaRecorder.start(); document.getElementById('rec-start').disabled = true; document.getElementById('rec-stop').disabled = false; document.getElementById('rec-stop').className = "px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-semibold";
-      } catch (err) { alert('ไม่สามารถเข้าถึงไมโครโฟนได้ กรุณากดอนุญาตสิทธิ์ไมโครโฟนบนเบราว์เซอร์ค่ะ'); }
+    async function startSelfRecord(){
+      if(studioRecognition||studioRecordPending||studioRecordStream)return;const gen=studioGeneration;const status=document.getElementById('sp-rec-status');studioRecordPending=true;studioSetControls();stopLessonAudio();let stream;
+      try{stream=await navigator.mediaDevices.getUserMedia({audio:true});if(gen!==studioGeneration){stream.getTracks().forEach(t=>t.stop());return;}studioRecordStream=stream;studioRecordPending=false;const rec=new MediaRecorder(stream);mediaRecorder=rec;const chunks=[];rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};rec.onstop=()=>{stream.getTracks().forEach(t=>t.stop());if(gen!==studioGeneration||mediaRecorder!==rec)return;studioRecordStream=null;mediaRecorder=null;const a=document.getElementById('self-audio');if(studioRecordURL)URL.revokeObjectURL(studioRecordURL);if(chunks.length){studioRecordURL=URL.createObjectURL(new Blob(chunks,{type:rec.mimeType||chunks[0].type}));a.src=studioRecordURL;a.classList.remove('hidden');status.textContent='พร้อมฟังเสียงที่อัดแล้ว';}else status.textContent='ไม่ได้รับเสียงที่อัด ลองใหม่ได้';studioSetControls();};rec.onerror=()=>{if(gen===studioGeneration){studioLeave();status.textContent='อัดเสียงไม่สำเร็จ ลองใหม่ได้';studioSetControls();}};rec.start();status.textContent='กำลังอัดเสียง… กดหยุดเมื่อพูดเสร็จ';studioSetControls();}
+      catch{if(stream)stream.getTracks().forEach(t=>t.stop());if(gen===studioGeneration){studioRecordPending=false;studioRecordStream=null;mediaRecorder=null;status.textContent='ไม่สามารถอัดเสียงได้ กรุณาตรวจสอบสิทธิ์ไมโครโฟนและเบราว์เซอร์';studioSetControls();}}
     }
-    function stopSelfRecord() { if (mediaRecorder && mediaRecorder.state !== 'inactive') { mediaRecorder.stop(); document.getElementById('rec-start').disabled = false; document.getElementById('rec-stop').disabled = true; document.getElementById('rec-stop').className = "px-4 py-2 rounded-xl bg-slate-300 text-slate-600 text-xs font-semibold"; } }
+    function stopSelfRecord(){if(mediaRecorder&&mediaRecorder.state==='recording'){mediaRecorder.stop();document.getElementById('rec-stop').disabled=true;}}
+    window.addEventListener('pagehide',studioLeave);
 
     function switchUnit(u) {
-      currentUnit = lessons[u] ? u : "3.1"; renderUnitTabs();
+      studioLeave(); currentUnit = lessons[u] ? u : "3.1"; renderUnitTabs();
       document.getElementById('result-box').classList.add('hidden'); document.getElementById('save-msg').innerText = '';
       const l = lessons[currentUnit], st = getUnitStatusBadge(currentUnit), as = getAudioState(currentUnit);
       document.getElementById('banner-img').hidden = false; document.getElementById('banner-img').src = l.banner; document.getElementById('banner-badge').innerText = l.badge; document.getElementById('banner-unit-status').innerText = st.text; document.getElementById('banner-title').innerText = `Unit ${currentUnit}: ${l.title}`; document.getElementById('banner-desc').innerText = l.desc;
